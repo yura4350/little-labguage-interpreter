@@ -1,12 +1,20 @@
+from __future__ import annotations
 from enum import Enum
 from math import sin, cos, radians
 from random import random
-import pygame
 
-MAX_RANGE = 4
-MAX_RANGE_SQUARED = 16
-WORLD_WIDTH = 800
-WORLD_HEIGHT = 800
+MAX_RANGE: float = 4.0
+MAX_RANGE_SQUARED: float = MAX_RANGE * MAX_RANGE
+TAU: float = 0.5
+TAU_SQUARED: float = TAU * TAU
+WORLD_WIDTH: int = 800
+WORLD_HEIGHT: int = 800
+
+def cosdeg(theta: float) -> float:
+		return cos(radians(theta))
+	
+def sindeg(theta: float) -> float:
+		return sin(radians(theta))
 
 class Token(Enum):
 	MOVE = 0
@@ -22,60 +30,120 @@ class Token(Enum):
 	ERROR = 10
 
 
-class Creature():
-	species = ''
+class Cartesian():
 	x = 0
 	y = 0
-	theta = 0
 
-
-	def __init__(self, species, x, y, theta=0):
-		self.species = species
+	def __init__(self, x: float, y: float):
 		self.x = x
 		self.y = y
+
+	def __sub__(self, cartesian: Cartesian) -> Cartesian:
+		return Cartesian(self.x - cartesian.x, self.y - cartesian.y)
+	
+	def __add__(self, cartesian: Cartesian) -> Cartesian:
+		return Cartesian(self.x + cartesian.x, self.y + cartesian.y)
+
+	def __mul__(self, scalar: float) -> Cartesian:
+		return Cartesian(self.x * scalar, self.y * scalar)
+
+	def __matmul__(self, cartesian: Cartesian) -> float:
+		return self.x * cartesian.x + self.y * cartesian.y
+
+
+class Creature():
+	species: str
+	cursor: int
+	coords: Cartesian
+	theta: float
+
+
+	def __init__(self, species: str, cartesian: Cartesian, theta: float = 0):
+		self.species = species
+		self.coords = cartesian
 		self.theta = theta
 
+	def get_species(self):
+		return self.species
+	
+	def get_cursor(self):
+		return self.cursor
+
 	def get_x(self):
-		return self.x
+		return self.coords.x
 	
 	def get_y(self):
-		return self.y
+		return self.coords.y
+	
+	def get_coords(self):
+		return self.coords
 	
 	def get_theta(self):
 		return self.theta
 	
-	def set_species(self, species):
+	def set_species(self, species: str):
 		self.species = species
 
-	def inc_x(self, delta):
-		self.x += delta
+	def set_cursor(self, cursor: int):
+		self.cursor = cursor
 
-	def inc_y(self, delta):
-		self.y += delta
+	def move(self, cartesian: Cartesian):
+		self.coords += cartesian
+
+	def rotate(self, theta: float):
+		self.theta += theta
 	
-	def dist_squared(self, other):
-		return (self.x - other.get_x) ** 2 + (self.y - other.get_y) ** 2
-	
-	def dist_squared(self, x, y):
-		return (self.x - x) ** 2 + (self.y - y) ** 2
+	def dist_squared(self, other: Creature):
+		return (self.coords.x - other.get_x()) ** 2 + (self.coords.y - other.get_y()) ** 2
 		
 	def max_range(self):
-		return (self.x + MAX_RANGE * cos(self.theta), self.y - MAX_RANGE * sin(self.theta))
+		return Cartesian(self.coords.x + MAX_RANGE * cosdeg(self.theta), self.coords.y - MAX_RANGE * sindeg(self.theta))
 	
-	def infect(self, creature):
+	def infect(self, creature: Creature) -> None:
 		creature.set_species(self.species)
 
-	# need function to calculate if another creature is in range or not
-	def sees(self, creature) -> bool:
-		"do something"
+	def isSame(self, creature: Creature) -> bool:
+		return self.get_species() == creature.get_species()
+
+	# a creatures fov is a line of thickness tau directly infront of it that is MAX_RANGE long
+	def sees(self, creature: Creature) -> bool:
+		v = self.max_range()
+		a_dot_v = creature.get_coords() @ v
+		v_dot_v = v @ v
+		proj_a_to_v = v * (a_dot_v/v_dot_v)
+		proj_compliment = creature.get_coords() - proj_a_to_v
+
+		h_squared = proj_a_to_v @ proj_a_to_v
+		if h_squared > MAX_RANGE_SQUARED: return False
+		d_squared = proj_compliment @ proj_compliment
+		if d_squared > TAU_SQUARED: return False
+		return True
+
+	def sees_wall(self, world_width: int, world_height: int) -> bool:
+		v = self.max_range()
+		delta = Cartesian(TAU * cosdeg(self.theta - 90), -1 * TAU * sindeg(self.theta - 90))
+		corner1 = v + delta
+		corner2 = v - delta
+
+		if (corner1.x >= world_width or 
+	  		corner2.x >= world_width or 
+			corner1.x <= 0 or 
+			corner2.x <= 0 or 
+			corner1.y >= world_height or 
+			corner2.y >= world_height or 
+			corner1.y <= 0 or 
+			corner2.y <= 0):
+			return True
+		return False
 
 
-def is_comment(line):
+
+def is_comment(line: str) -> bool:
 	if line[0] == '#':
 		return True
 	return False
 
-def match(lexeme):
+def match(lexeme: str) -> Token:
 	lexeme = lexeme.lower()
 	if lexeme == "move": return Token.MOVE
 	if lexeme == "left": return Token.LEFT
@@ -89,15 +157,15 @@ def match(lexeme):
 	if lexeme == "go": return Token.GO
 	else: return Token.ERROR
 
-def string_to_num(string):
+def string_to_num(string: str) -> int | float:
 	i = int(string)
 	f = float(string)
 	if i == f: return i
 	else: return f
 
-def read_source(path):
-	commands = {}
-	inc = 1
+def read_source(path: str) -> dict[int, tuple[Token, int | float]]:
+	commands: dict[int, tuple[Token, int | float]] = {}
+	inc: int = 1
 	with open(path, 'r') as infile:
 		for line in infile:
 			if is_comment(line):
@@ -116,22 +184,23 @@ def read_source(path):
 	return commands
 
 def main():
-	path = ""
-	commands = read_source(path)
-	cursor = 1
-	timer = 0
+	paths: list[str] = []
+	species_names: list[str] = []
+	commands: dict[str, dict[int, tuple[Token, int | float]]] = {}
+	for i in range(len(paths)):
+		commands[species_names[i]] = read_source(paths[i])
+	steps: int = 0
 	creatures: list[Creature] = [] 
-	while(timer < 100):
+	while(steps < 100):
 		for creature in creatures:
-			cur = commands[cursor]
+			cur = commands[creature.get_species()][creature.get_cursor()]
 			if cur[0] == Token.MOVE:
 				# if move would overlap characters or send character outside world then this should do nothing
-				creature.inc_x(cur[1] * cos(radians(theta + 90)))
-				creature.inc_y(-1 * cur[1] * sin(radians(theta + 90)))
+				creature.move(Cartesian(cur[1] * cosdeg(creature.theta), -1 * cur[1] * sindeg(creature.theta)))
 			if cur[0] == Token.LEFT:
-				theta += cur[1]
+				creature.rotate(cur[1])
 			if cur[0] == Token.RIGHT:
-				theta -= cur[1]
+				creature.rotate(-1 * cur[1])
 			if cur[0] == Token.INFECT:
 				for i in creatures:
 					if creature.sees(i):
@@ -139,29 +208,32 @@ def main():
 			if cur[0] == Token.IFEMPTY:
 				for i in creatures:
 					if creature.sees(i):
-						cursor = cur[1]
+						creature.set_cursor(int(cur[1]))
+						continue
 			if cur[0] == Token.IFWALL:
-				x = creature.get_x() + cos(radians(theta))
-				y = creature.get_y() - sin(radians(theta))
-				if x >= WORLD_WIDTH or x <= 0 or y >= WORLD_HEIGHT or y <= 0:
-					cursor = cur[1]
+				if creature.sees_wall(WORLD_WIDTH, WORLD_HEIGHT):
+					creature.set_cursor(int(cur[1]))
+					continue
 			if cur[0] == Token.IFSAME:
 				for i in creatures:
-					if creature.sees(i):
-						creature.infect(i)
+					if creature.sees(i) and i.isSame(creature):
+						creature.set_cursor(int(cur[1]))
+						continue
 			if cur[0] == Token.IFENEMY:
-				"do something"
+				for i in creatures:
+					if creature.sees(i) and not i.isSame(creature):
+						creature.set_cursor(int(cur[1]))
+						continue
 			if cur[0] == Token.IFRANDOM:
 				if random() >= .5:
-					cursor = cur[1]
+					creature.set_cursor(int(cur[1]))
 					continue
 			if cur[0] == Token.GO:
-				cursor = cur[1]
+				creature.set_cursor(int(cur[1]))
 				continue
 
 
-		cursor += 1
-		timer += 1
+		steps += 1
 
 	
 
