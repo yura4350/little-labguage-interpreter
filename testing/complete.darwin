@@ -1,0 +1,11 @@
+# Complete species
+move 15
+left 10
+right 10
+infect
+ifempty 1
+ifwall 2
+ifsame 3
+ifenemy 4
+ifrandom 4
+go 1

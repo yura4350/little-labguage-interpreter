@@ -1,0 +1,4 @@
+{
+	"python.analysis.supportAllPythonDocuments": true,
+	"python.analysis.typeCheckingMode": "basic"
+}

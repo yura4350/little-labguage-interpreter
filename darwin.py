@@ -16,6 +16,50 @@ def cosdeg(theta: float) -> float:
 def sindeg(theta: float) -> float:
 		return sin(radians(theta))
 
+def is_comment(line: str) -> bool:
+	if line[0] == '#':
+		return True
+	return False
+
+def match(lexeme: str) -> Token:
+	lexeme = lexeme.lower()
+	if lexeme == "move": return Token.MOVE
+	if lexeme == "left": return Token.LEFT
+	if lexeme == "right": return Token.RIGHT
+	if lexeme == "infect": return Token.INFECT
+	if lexeme == "ifempty": return Token.IFEMPTY
+	if lexeme == "ifwall": return Token.IFWALL
+	if lexeme == "ifsame": return Token.IFSAME
+	if lexeme == "ifenemy": return Token.IFENEMY
+	if lexeme == "ifrandom": return Token.IFRANDOM
+	if lexeme == "go": return Token.GO
+	else: return Token.ERROR
+
+def string_to_num(string: str) -> int | float:
+	if '.' in string:
+		return float(string)
+	return int(string)
+
+def read_source(path: str) -> dict[int, tuple[Token, int | float]]:
+	commands: dict[int, tuple[Token, int | float]] = {}
+	inc: int = 1
+	with open(path, 'r') as infile:
+		for line in infile:
+			if is_comment(line):
+				continue
+			lexemes = line.split()
+			if len(lexemes) > 2: continue
+			if len(lexemes) < 1: continue
+			command = match(lexemes[0])
+			if command == Token.ERROR: continue
+			if command == Token.INFECT:
+				arg = 0
+			else:
+				arg = string_to_num(lexemes[1])
+			commands[inc] = (command, arg)
+			inc += 1
+	return commands
+
 class Token(Enum):
 	MOVE = 0
 	LEFT = 1
@@ -135,53 +179,6 @@ class Creature():
 			corner2.y <= 0):
 			return True
 		return False
-
-
-
-def is_comment(line: str) -> bool:
-	if line[0] == '#':
-		return True
-	return False
-
-def match(lexeme: str) -> Token:
-	lexeme = lexeme.lower()
-	if lexeme == "move": return Token.MOVE
-	if lexeme == "left": return Token.LEFT
-	if lexeme == "right": return Token.RIGHT
-	if lexeme == "infect": return Token.INFECT
-	if lexeme == "ifempty": return Token.IFEMPTY
-	if lexeme == "ifwall": return Token.IFWALL
-	if lexeme == "ifsame": return Token.IFSAME
-	if lexeme == "ifenemy": return Token.IFENEMY
-	if lexeme == "ifrandom": return Token.IFRANDOM
-	if lexeme == "go": return Token.GO
-	else: return Token.ERROR
-
-def string_to_num(string: str) -> int | float:
-	i = int(string)
-	f = float(string)
-	if i == f: return i
-	else: return f
-
-def read_source(path: str) -> dict[int, tuple[Token, int | float]]:
-	commands: dict[int, tuple[Token, int | float]] = {}
-	inc: int = 1
-	with open(path, 'r') as infile:
-		for line in infile:
-			if is_comment(line):
-				continue
-			lexemes = line.split()
-			if len(lexemes) > 2: continue
-			if len(lexemes) < 1: continue
-			command = match(lexemes[0])
-			if command == Token.ERROR: continue
-			if command == Token.INFECT:
-				arg = 0
-			else:
-				arg = string_to_num(lexemes[1])
-			commands[inc] = (command, arg)
-			inc += 1
-	return commands
 
 def main():
 	paths: list[str] = []
