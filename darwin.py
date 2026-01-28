@@ -93,6 +93,9 @@ class Cartesian():
 
 	def __matmul__(self, cartesian: Cartesian) -> float:
 		return self.x * cartesian.x + self.y * cartesian.y
+	
+	def __str__(self):
+		return f"({self.x}, {self.y})"
 
 
 class Creature():
@@ -146,17 +149,19 @@ class Creature():
 	def infect(self, creature: Creature) -> None:
 		creature.set_species(self.species)
 
-	def isSame(self, creature: Creature) -> bool:
+	def is_same(self, creature: Creature) -> bool:
 		return self.get_species() == creature.get_species()
 
 	# a creatures fov is a line of thickness tau directly infront of it that is MAX_RANGE long
 	def sees(self, creature: Creature) -> bool:
-		v = self.max_range()
-		a_dot_v = creature.get_coords() @ v
+		v = self.max_range() - self.coords
+		a = creature.get_coords() - self.coords
+		a_dot_v = a @ v
 		v_dot_v = v @ v
 		proj_a_to_v = v * (a_dot_v/v_dot_v)
-		proj_compliment = creature.get_coords() - proj_a_to_v
+		proj_compliment = a - proj_a_to_v
 
+	
 		h_squared = proj_a_to_v @ proj_a_to_v
 		if h_squared > MAX_RANGE_SQUARED: return False
 		d_squared = proj_compliment @ proj_compliment
@@ -213,12 +218,12 @@ def main():
 					continue
 			if cur[0] == Token.IFSAME:
 				for i in creatures:
-					if creature.sees(i) and i.isSame(creature):
+					if creature.sees(i) and i.is_same(creature):
 						creature.set_cursor(int(cur[1]))
 						continue
 			if cur[0] == Token.IFENEMY:
 				for i in creatures:
-					if creature.sees(i) and not i.isSame(creature):
+					if creature.sees(i) and not i.is_same(creature):
 						creature.set_cursor(int(cur[1]))
 						continue
 			if cur[0] == Token.IFRANDOM:
