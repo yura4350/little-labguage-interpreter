@@ -35,3 +35,37 @@ class BackwardCommand(Command):
         # Sync the view and model logic
         turtle_view.update(turtle)
 
+class LeftTurnCommand(Command):
+    def __init__(self, value):
+        super().__init__()
+        self.value = value
+    
+    def execute(self, world, view):
+        # Move the turtle from the model
+        for turtle_id in world.active_turtle_ids:
+            turtle = world.turtles[turtle_id]
+            turtle.turn(self.value)
+        
+        # Create/select the visual turtle
+        turtle_view = view.get_or_create_view(turtle_id)
+
+        # Sync the view and model logic
+        turtle_view.update(turtle)
+
+class RightTurnCommand(Command):
+    def __init__(self, value):
+        super().__init__()
+        self.value = -value
+    
+    def execute(self, world, view):
+        # Move the turtle from the model
+        for turtle_id in world.active_turtle_ids:
+            turtle = world.turtles[turtle_id]
+            turtle.turn(self.value)
+        
+        # Create/select the visual turtle
+        turtle_view = view.get_or_create_view(turtle_id)
+
+        # Sync the view and model logic
+        turtle_view.update(turtle)
+

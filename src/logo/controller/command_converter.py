@@ -10,6 +10,8 @@ class CommandConverter:
         self.command_map = {
             "fd": (ForwardCommand, 1),
             "bk": (BackwardCommand, 1),
+            "lt": (LeftTurnCommand, 1),
+            "rt": (RightTurnCommand, 1),
         }
     
     def convert(self, tokens):

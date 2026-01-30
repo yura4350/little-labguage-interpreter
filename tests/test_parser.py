@@ -1,5 +1,5 @@
 import pytest
-from src.controller.parser import Parser
+from src.logo.controller.parser import Parser
 
 # Basic Functionality
 def test_parse_simple_commands(tmp_path):

@@ -1,6 +1,6 @@
 import pytest
-from src.model.world import World
-from src.model.turtle import Turtle
+from src.logo.model.world import World
+from src.logo.model.turtle import Turtle
 
 def test_initialization():
     """Verify world starts with Turtle 1 active."""

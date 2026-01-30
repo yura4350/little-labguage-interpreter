@@ -1,6 +1,6 @@
 import pytest
 import math
-from src.model.turtle import Turtle
+from src.logo.model.turtle import Turtle
 
 def test_initialization():
     """Verify the turtle starts with correct default values."""
