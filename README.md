@@ -3,7 +3,7 @@ Interpreter
 
 This project implements various interpreter applications.
 
-Name: Iurii Beliaev
+Name: Iurii Beliaev, Ethan Kothavale
 
 ### Timeline
 
