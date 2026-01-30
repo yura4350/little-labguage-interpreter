@@ -22,7 +22,7 @@ class TurtleView:
         else:
             self.t.hideturtle()
         
-        if state.pen_down():
+        if state.is_pen_down:
             self.t.pendown()
         else:
             self.t.penup()
