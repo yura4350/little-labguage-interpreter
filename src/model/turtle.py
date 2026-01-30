@@ -4,7 +4,7 @@ class Turtle:
     """
     Main class for the Turtle object
     """
-    def __init__(self, x, y, heading, is_pen_down):
+    def __init__(self, x=0, y=0, heading=0, is_pen_down=False):
         self.x = x
         self.y = y
         self.heading = heading
