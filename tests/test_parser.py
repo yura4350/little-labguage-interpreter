@@ -81,18 +81,20 @@ def test_parse_empty_file_(tmp_path):
 
 
 # Missing File Handling
-def test_parse_missing_file(capsys):
+def test_parse_missing_file(caplog):
     """
-    Test that a non-existent file prints an error but doesn't crash the program.
+    Test that a non-existent file logs an error using the logging module.
     """
     parser = Parser()
 
-    # This file clearly doesn't exist
+    # Run the parser on a fake file
     tokens = parser.parse("non_existent_ghost_file.txt")
 
-    # Should return empty list (safe failure)
+    # Verify it returned an empty list (safe failure)
     assert tokens == []
 
-    # Verify it printed an error message (Optional, but good practice)
-    captured = capsys.readouterr()
-    assert "Error" in captured.out
+    # Verify the log message was captured
+    # caplog.text contains all log messages generated during this test
+    assert "Could not find file" in caplog.text
+
+    assert any(record.levelname == "ERROR" for record in caplog.records)
