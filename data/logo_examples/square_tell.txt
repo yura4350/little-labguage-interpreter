@@ -1,0 +1,18 @@
+# draw a square
+tell 2
+penup
+fd 100
+rt 90
+
+tell 3
+penup
+rt 90
+fd 100
+lt 90
+
+tell 4
+rt 90
+
+tell 1 2 3 4
+pendown
+fd 100
