@@ -1,16 +1,18 @@
 from turtle import *
 
+
 class TurtleView:
     """
     Class for a single Turtle object
     """
+
     def __init__(self, turtle_id):
         self.turtle_id = turtle_id
 
         self.t = Turtle()
-        self.t.hideturtle() # Default to hidden turtle
+        self.t.hideturtle()  # Default to hidden turtle
         self.t.speed(0)
-        self.t.pendown() # Default to penup
+        self.t.pendown()  # Default to penup
 
     def update(self, state):
         """
@@ -21,20 +23,18 @@ class TurtleView:
             self.t.showturtle()
         else:
             self.t.hideturtle()
-        
+
         if state.is_pen_down:
             self.t.pendown()
         else:
             self.t.penup()
-        
+
         self.t.setheading(state.heading)
         self.t.goto(state.x, state.y)
-    
+
     def stamp(self):
         """
-        Leaves a permanent copy of the turtle's current shape 
+        Leaves a permanent copy of the turtle's current shape
         on the canvas at the current position.
         """
         self.t.stamp()
-
-

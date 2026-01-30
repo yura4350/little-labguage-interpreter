@@ -4,6 +4,7 @@ from logo.view.screen_view import ScreenView
 from logo.controller.parser import Parser
 from logo.controller.command_converter import CommandConverter
 
+
 def main():
     world = World()
     view = ScreenView()
@@ -22,8 +23,9 @@ def main():
 
     for command in commands:
         command.execute(world, view)
-    
+
     view.screen.mainloop()
+
 
 if __name__ == "__main__":
     main()
