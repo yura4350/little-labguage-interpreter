@@ -62,8 +62,8 @@ def test_pen_state():
     """Verify pen state toggles correctly."""
     t = Turtle(is_pen_down=True)
     
-    t.set_pen_state(False)
+    t.set_pen_down(False)
     assert t.is_pen_down is False
     
-    t.set_pen_state(True)
+    t.set_pen_down(True)
     assert t.is_pen_down is True
