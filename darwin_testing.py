@@ -30,8 +30,8 @@ class TestHelperFunctions(unittest.TestCase):
 		self.assertEqual(darwin.read_source(f"testing/{complete}")[4], (darwin.Token.INFECT, 0))
 
 class TestCreatureMethods(unittest.TestCase):
-	creature1 = darwin.Creature("marcher", darwin.Cartesian(400, 400))
-	creature2 = darwin.Creature("complete", darwin.Cartesian(398, 398))
+	creature1 = darwin.Creature("marcher", 2, darwin.Cartesian(400, 400))
+	creature2 = darwin.Creature("complete", 10, darwin.Cartesian(398, 398))
 
 	def test_move(self):
 		self.creature1.move(darwin.Cartesian(10, 15))
@@ -74,7 +74,7 @@ class TestCreatureMethods(unittest.TestCase):
 	
 	def test_sees(self):
 		self.creature2.rotate(-45)
-		self.assertTrue(self.creature2.sees(self.creature1), f"{self.creature2.max_range()}, {self.creature1.coords}")
+		self.assertTrue(self.creature2.sees(self.creature1), f"{self.creature2.max_range()}, {self.creature1.get_coords()}")
 		self.assertFalse(self.creature1.sees(self.creature2))
 		self.creature2.rotate(45)
 
