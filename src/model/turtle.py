@@ -1,0 +1,47 @@
+from math import sin, cos, radians
+
+class Turtle:
+    """
+    Main class for the Turtle object
+    """
+    def __init__(self, x, y, heading, is_pen_down):
+        self.x = x
+        self.y = y
+        self.heading = heading
+        self.is_pen_down = is_pen_down
+    
+    def move(self, value):
+        """
+        Records movement of the turtle.
+        x, y are calculating according to the direction and magnitude of the movement
+        """
+        self.x = self.x + value*cosdeg(self.heading)
+        self.y = self.y + value*cosdeg(self.heading)
+
+    def turn(self, value):
+        """
+        Records a turn for the turtle
+        """
+        self.heading = (self.heading + value) % 360
+    
+    def set_pen_state(self, is_pen_down):
+        """
+        Sets the pen state of an object
+        """
+        if is_pen_down: self.is_pen_down=True
+        else: self.is_pen_down=False
+        
+        
+
+
+"""
+Function taking cosine of an angle in degrees
+"""
+def cosdeg(theta: float) -> float:
+		return cos(radians(theta))
+	
+"""
+Function taking sin of an angle in degrees
+"""
+def sindeg(theta: float) -> float:
+		return sin(radians(theta)) 
