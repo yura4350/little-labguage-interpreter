@@ -1,0 +1,8 @@
+# draw a square
+fd 50
+lt 90
+fd 50
+lt 90
+fd 50
+lt 90
+fd 50
