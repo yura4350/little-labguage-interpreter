@@ -1,4 +1,4 @@
-from src.model.turtle import Turtle
+from logo.model.turtle import Turtle # This import because default turtle library exists in Python
 
 class World:
     """

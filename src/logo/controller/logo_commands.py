@@ -1,4 +1,4 @@
-from src.controller.command import Command
+from logo.controller.command import Command
 
 class ForwardCommand(Command):
     def __init__(self, value):

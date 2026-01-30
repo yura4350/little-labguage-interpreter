@@ -1,8 +1,8 @@
 import os
-from src.model.world import World
-from src.view.screen_view import ScreenView
-from src.controller.parser import Parser
-from src.controller.command_converter import CommandConverter
+from logo.model.world import World
+from logo.view.screen_view import ScreenView
+from logo.controller.parser import Parser
+from logo.controller.command_converter import CommandConverter
 
 def main():
     world = World()
