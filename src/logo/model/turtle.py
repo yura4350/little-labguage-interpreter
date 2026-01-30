@@ -32,7 +32,7 @@ class Turtle:
         """
         self.heading = (self.heading + value) % 360
     
-    def set_pen_state(self, is_pen_down):
+    def set_pen_down(self, is_pen_down):
         """
         Sets the pen state of an object
         """
