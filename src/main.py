@@ -10,7 +10,7 @@ def main():
     parser = Parser()
     converter = CommandConverter()
 
-    filename = "data/logo_examples/logo_default.txt"
+    filename = "data/logo_examples/forward_tell.txt"
 
     if not os.path.exists(filename):
         print("No file with this filename was found")

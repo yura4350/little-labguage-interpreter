@@ -147,10 +147,28 @@ class HomeCommand(Command):
 class StampCommand(Command):
     def __init__(self):
         super().__init__()
-        
+
     def execute(self, world, view):
         for turtle_id in world.active_turtle_ids:
 
             # Only need to adjust the view
             t_view = view.get_or_create_view(turtle_id)
             t_view.stamp()
+
+class TellCommand(Command):
+    def __init__(self, turtle_ids):
+        super().__init__()
+        self.turtle_ids = turtle_ids  # e.g., [1, 2, 3]
+
+    def execute(self, world, view):
+        # Update Model
+        world.set_active_turtles(self.turtle_ids)
+        
+        # Update view
+        for id in self.turtle_ids:
+            # This creates the visual representation if it doesn't exist yet
+            t_view = view.get_or_create_view(id)
+            
+            # Sync position
+            if id in world.turtles:
+                t_view.update(world.turtles[id])

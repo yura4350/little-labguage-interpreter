@@ -17,7 +17,9 @@ class CommandConverter:
             "showt": (ShowTurtleCommand, 0),
             "hidet": (HideTurtleCommand, 0),
             "home": (HomeCommand, 0),
-            "stamp": (StampCommand, 0)
+            "stamp": (StampCommand, 0),
+
+            "tell": (TellCommand, "GREEDY")
             
         }
     
@@ -26,33 +28,54 @@ class CommandConverter:
         Takes a list of strings ['fd', '50'] and returns [ForwardCommand(50)]
         """
         commands = []
+        i = 0
+        n = len(tokens)
         
         # Turn list into an Iterator to consume args safely
-        token_iter = iter(tokens)
+        while i < n:
+            word = tokens[i].lower()
+            i += 1
 
-        try: 
-            while True:
-                # Get the command keyword
-                word = next(token_iter).lower()
+            if word in self.command_map:
+                cmd_type, num_args = self.command_map[word]
 
-                if word in self.command_map:
-                    cmd_type, num_args = self.command_map[word]
+                if num_args == "GREEDY":
+                    turtle_ids = []
 
-                    # Get the required arguments
-                    args = []
-                    for _ in range(num_args):
-                        arg_str = next(token_iter)
-                        args.append(float(arg_str)) # convert to number
+                    # Keep looking ahead as long as we see numbers
+                    while i < n:
+                        next_token = tokens[i]
+                        
+                        # Check if it looks like an integer
+                        if next_token.isdigit(): 
+                            turtle_ids.append(int(next_token))
+                            i += 1  # Consume this argument
+                        else:
+                            # We hit a non-number (like "fd"), stop collecting!
+                            break
+                    
+                    commands.append(cmd_type(turtle_ids))
                 
-                    new_command = cmd_type(*args) # *args -> list is passed as values, not as a list of values
-                    commands.append(new_command)
-        
                 else:
-                    print(f"Warning: Unknown command '{word}'")
-        
-        except StopIteration:
-            # This happens if a command is missing an argument (e.g., "FD" at end of file)
-            # or simply when the loop finishes naturally.
-            pass
-    
+                    args = []
+                    try:
+                        for _ in range(num_args):
+                            if i < n:
+                                arg_str = tokens[i]
+                                args.append(float(arg_str))
+                                i += 1
+                            else:
+                                print(f"Error: '{word}' is missing arguments.")
+                                break
+                        
+                        # Create command only if we got enough args
+                        if len(args) == num_args:
+                            commands.append(cmd_type(*args))
+                            
+                    except ValueError:
+                        print(f"Error: Invalid argument for '{word}'. Expected number.")
+
+            else:
+                print(f"Warning: Unknown command '{word}'")
+
         return commands
