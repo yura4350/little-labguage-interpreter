@@ -69,3 +69,35 @@ class RightTurnCommand(Command):
         # Sync the view and model logic
         turtle_view.update(turtle)
 
+class PenUpCommand(Command):
+    def __init__(self):
+        super().__init__()
+    
+    def execute(self, world, view):
+        # Move the turtle from the model
+        for turtle_id in world.active_turtle_ids:
+            turtle = world.turtles[turtle_id]
+            turtle.set_pen_down(False)
+        
+        # Create/select the visual turtle
+        turtle_view = view.get_or_create_view(turtle_id)
+
+        # Sync the view and model logic
+        turtle_view.update(turtle)
+
+class PenDownCommand(Command):
+    def __init__(self):
+        super().__init__()
+  
+    def execute(self, world, view):
+        # Move the turtle from the model
+        for turtle_id in world.active_turtle_ids:
+            turtle = world.turtles[turtle_id]
+            turtle.set_pen_down(True)
+        
+        # Create/select the visual turtle
+        turtle_view = view.get_or_create_view(turtle_id)
+
+        # Sync the view and model logic
+        turtle_view.update(turtle)
+
