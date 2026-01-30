@@ -1,4 +1,5 @@
 from .logo_commands import *
+import logging
 
 
 class CommandConverter:
@@ -65,7 +66,7 @@ class CommandConverter:
                                 args.append(float(arg_str))
                                 i += 1
                             else:
-                                print(f"Error: '{word}' is missing arguments.")
+                                logging.error(f"'{word}' is missing arguments.")
                                 break
 
                         # Create command only if we got enough args
@@ -73,9 +74,11 @@ class CommandConverter:
                             commands.append(cmd_type(*args))
 
                     except ValueError:
-                        print(f"Error: Invalid argument for '{word}'. Expected number.")
+                        logging.error(
+                            f"Invalid argument for '{word}'. Expected number."
+                        )
 
             else:
-                print(f"Warning: Unknown command '{word}'")
+                logging.warning(f"Unknown command '{word}'")
 
         return commands

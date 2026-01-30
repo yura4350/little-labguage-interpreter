@@ -1,3 +1,6 @@
+import logging
+
+
 class Parser:
     """
     Responsibility: Read files, strip comments, and handle text formatting.
@@ -16,6 +19,6 @@ class Parser:
 
                     tokens.extend(parts)
         except FileNotFoundError:
-            print(f"Error: Could not find file {filename}")
+            logging.error(f"Could not find file {filename}")
 
         return tokens
