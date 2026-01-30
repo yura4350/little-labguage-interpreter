@@ -31,7 +31,7 @@ class World:
         if turtle_id not in self.turtles:
             self.turtles[turtle_id] = Turtle(x=0, y=0, heading=90)
     
-    def get_active_turtles(self, id):
+    def get_active_turtles(self):
         """Returns a list of Turtle objects that should move"""
         return [self.turtles[id] for id in self.active_turtle_ids]
     
