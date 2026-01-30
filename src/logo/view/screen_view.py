@@ -1,5 +1,5 @@
 from turtle import Screen
-from logo.view.turtle_view import TurtleView
+from .turtle_view import TurtleView
 
 class ScreenView:
     """

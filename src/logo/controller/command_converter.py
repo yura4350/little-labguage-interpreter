@@ -1,4 +1,4 @@
-from logo.controller.logo_commands import *
+from .logo_commands import *
 
 class CommandConverter:
     """
