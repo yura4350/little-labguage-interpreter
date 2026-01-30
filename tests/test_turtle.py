@@ -58,7 +58,7 @@ def test_move_complex():
     assert t.x == pytest.approx(expected)
     assert t.y == pytest.approx(expected)
 
-def test_pen_state():
+def test_pen_state_toggle():
     """Verify pen state toggles correctly."""
     t = Turtle(is_pen_down=True)
     

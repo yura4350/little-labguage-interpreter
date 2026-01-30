@@ -22,7 +22,7 @@ def test_parse_simple_commands(tmp_path):
     assert tokens == ["fd", "50", "rt", "90"]
 
 # Comment Handling
-def test_parse_comments(tmp_path):
+def test_parse_comments_ignored(tmp_path):
     """
     Test that comments (#) are completely ignored.
     """
@@ -40,7 +40,7 @@ def test_parse_comments(tmp_path):
     assert tokens == ["fd", "50", "rt", "90"]
 
 # Whitespace Handling
-def test_parse_whitespace(tmp_path):
+def test_parse_whitespace_ignored(tmp_path):
     """
     Test that tabs, newlines, and extra spaces are handled correctly.
     """
@@ -59,7 +59,7 @@ def test_parse_whitespace(tmp_path):
     assert tokens == ["fd", "50", "rt", "90"]
 
 # Empty File Handling
-def test_parse_empty_file(tmp_path):
+def test_parse_empty_file_(tmp_path):
     """
     Test that an empty file returns an empty list, not a crash.
     """

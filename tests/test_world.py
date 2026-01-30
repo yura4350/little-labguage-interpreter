@@ -2,7 +2,7 @@ import pytest
 from src.logo.model.world import World
 from src.logo.model.turtle import Turtle
 
-def test_initialization():
+def test_initialization_one_active_turtle():
     """Verify world starts with Turtle 1 active."""
     w = World()
     assert 1 in w.turtles
@@ -22,7 +22,7 @@ def test_create_new_turtle():
     # Creating it should NOT automatically make it active
     assert 2 not in w.active_turtle_ids
 
-def test_tell_command_logic():
+def test_tell_command_creates_two_turtles():
     """
     Test the critical TELL logic:
     TELL [2 3] should create 2 and 3, and make them the active set.
