@@ -4,12 +4,13 @@ class Turtle:
     """
     Main class for the Turtle object
     """
-    def __init__(self, id=0, x=0, y=0, heading=0, is_pen_down=False):
+    def __init__(self, id=0, x=0, y=0, heading=0, visible=True, is_pen_down=True):
         self.x = x
         self.y = y
         self.heading = heading
         self.is_pen_down = is_pen_down
         self.id = id
+        self.visible = True
     
     def move(self, value):
         """
