@@ -1,0 +1,25 @@
+# draw a dashed hexagon
+fd 100
+lt 72
+
+penup
+fd 100
+lt 72
+
+pendown
+fd 100
+lt 72
+
+penup
+fd 100
+lt 72
+
+pendown
+fd 100
+lt 72
+
+penup
+fd 100
+lt 72
+
+hidet
