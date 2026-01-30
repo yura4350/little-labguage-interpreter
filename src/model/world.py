@@ -1,4 +1,4 @@
-from model.turtle import Turtle
+from src.model.turtle import Turtle
 
 class World:
     """
