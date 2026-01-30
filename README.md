@@ -30,6 +30,7 @@ Data files needed: data/logo_examples - collection of Examples for the Logo game
 Key/Mouse inputs:
 
 Known Bugs:
+- In Logo, improper commands are not properly handled
 
 
 ### Notes/Assumptions
