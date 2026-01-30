@@ -1,7 +1,7 @@
 import pytest
 from src.controller.parser import Parser
 
-# 1. Basic Functionality
+# Basic Functionality
 def test_parse_simple_commands(tmp_path):
     """
     Test that a simple file is parsed into a flat list of tokens.
@@ -21,7 +21,7 @@ def test_parse_simple_commands(tmp_path):
     # Verify result
     assert tokens == ["fd", "50", "rt", "90"]
 
-# 2. Comment Handling (The crucial part)
+# Comment Handling
 def test_parse_comments(tmp_path):
     """
     Test that comments (#) are completely ignored.
@@ -39,7 +39,7 @@ def test_parse_comments(tmp_path):
     # Should only contain code, no '#' or comment text
     assert tokens == ["fd", "50", "rt", "90"]
 
-# 3. Whitespace Handling
+# Whitespace Handling
 def test_parse_whitespace(tmp_path):
     """
     Test that tabs, newlines, and extra spaces are handled correctly.
@@ -58,7 +58,7 @@ def test_parse_whitespace(tmp_path):
     
     assert tokens == ["fd", "50", "rt", "90"]
 
-# 4. Empty File Handling
+# Empty File Handling
 def test_parse_empty_file(tmp_path):
     """
     Test that an empty file returns an empty list, not a crash.
@@ -71,7 +71,7 @@ def test_parse_empty_file(tmp_path):
     
     assert tokens == []
 
-# 5. Missing File Handling
+# Missing File Handling
 def test_parse_missing_file(capsys):
     """
     Test that a non-existent file prints an error but doesn't crash the program.
@@ -81,9 +81,9 @@ def test_parse_missing_file(capsys):
     # This file clearly doesn't exist
     tokens = parser.parse("non_existent_ghost_file.txt")
     
-    # 1. Should return empty list (safe failure)
+    # Should return empty list (safe failure)
     assert tokens == []
     
-    # 2. Verify it printed an error message (Optional, but good practice)
+    # Verify it printed an error message (Optional, but good practice)
     captured = capsys.readouterr()
     assert "Error" in captured.out
