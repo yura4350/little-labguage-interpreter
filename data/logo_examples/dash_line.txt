@@ -1,0 +1,25 @@
+# draw a dashed line
+rt 60
+fd 10
+penup
+fd 10
+pendown
+fd 10
+penup
+fd 10
+pendown
+fd 10
+penup
+fd 10
+pendown
+fd 10
+penup
+fd 10
+pendown
+fd 10
+penup
+fd 10
+pendown
+fd 10
+penup
+fd 10
