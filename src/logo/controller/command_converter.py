@@ -15,7 +15,8 @@ class CommandConverter:
             "pendown": (PenDownCommand, 0),
             "penup": (PenUpCommand, 0),
             "showt": (ShowTurtleCommand, 0),
-            "hidet": (HideTurtleCommand, 0)
+            "hidet": (HideTurtleCommand, 0),
+            "home": (HomeCommand, 0)
             
         }
     
