@@ -15,8 +15,14 @@ class Turtle:
         Records movement of the turtle.
         x, y are calculating according to the direction and magnitude of the movement
         """
-        self.x = self.x + value*cosdeg(self.heading)
-        self.y = self.y + value*cosdeg(self.heading)
+        # Convert degrees to radians for Python's math functions
+        rad = radians(self.heading)
+        
+        dx = value * cos(rad)
+        dy = value * sin(rad)
+        
+        self.x += dx
+        self.y += dy
 
     def turn(self, value):
         """
