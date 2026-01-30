@@ -10,7 +10,7 @@ class TurtleView:
         self.t = Turtle()
         self.t.hideturtle() # Default to hidden turtle
         self.t.speed(0)
-        self.t.penup() # Default to penup
+        self.t.pendown() # Default to penup
 
     def update(self, state):
         """

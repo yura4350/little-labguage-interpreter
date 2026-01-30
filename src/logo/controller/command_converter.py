@@ -13,7 +13,10 @@ class CommandConverter:
             "lt": (LeftTurnCommand, 1),
             "rt": (RightTurnCommand, 1),
             "pendown": (PenDownCommand, 0),
-            "penup": (PenUpCommand, 0)
+            "penup": (PenUpCommand, 0),
+            "showt": (ShowTurtleCommand, 0),
+            "hidet": (HideTurtleCommand, 0)
+            
         }
     
     def convert(self, tokens):

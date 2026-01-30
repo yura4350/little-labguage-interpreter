@@ -101,3 +101,31 @@ class PenDownCommand(Command):
         # Sync the view and model logic
         turtle_view.update(turtle)
 
+class ShowTurtleCommand(Command):
+    def __init__(self):
+        super().__init__()
+
+    def execute(self, world, view):
+        for turtle_id in world.active_turtle_ids:
+            # Model Update
+            model_turtle = world.turtles[turtle_id]
+            model_turtle.set_visible(True)
+            
+            # View Update
+            t_view = view.get_or_create_view(turtle_id)
+            t_view.update(model_turtle)
+
+class HideTurtleCommand(Command):
+    def __init__(self):
+        super().__init__()
+        
+    def execute(self, world, view):
+        for turtle_id in world.active_turtle_ids:
+            # Model Update
+            model_turtle = world.turtles[turtle_id]
+            model_turtle.set_visible(False)
+            
+            # View Update
+            t_view = view.get_or_create_view(turtle_id)
+            t_view.update(model_turtle)
+

@@ -38,7 +38,10 @@ class Turtle:
         """
         if is_pen_down: self.is_pen_down=True
         else: self.is_pen_down=False
-        
+    
+    def set_visible(self, is_visible):
+        """Updates the visibility status."""
+        self.visible = is_visible
         
 
 
