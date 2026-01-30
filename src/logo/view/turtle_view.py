@@ -29,5 +29,12 @@ class TurtleView:
         
         self.t.setheading(state.heading)
         self.t.goto(state.x, state.y)
+    
+    def stamp(self):
+        """
+        Leaves a permanent copy of the turtle's current shape 
+        on the canvas at the current position.
+        """
+        self.t.stamp()
 
 

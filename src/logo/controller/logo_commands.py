@@ -143,3 +143,14 @@ class HomeCommand(Command):
             # View Update
             t_view = view.get_or_create_view(turtle_id)
             t_view.update(model_turtle)
+
+class StampCommand(Command):
+    def __init__(self):
+        super().__init__()
+        
+    def execute(self, world, view):
+        for turtle_id in world.active_turtle_ids:
+
+            # Only need to adjust the view
+            t_view = view.get_or_create_view(turtle_id)
+            t_view.stamp()
