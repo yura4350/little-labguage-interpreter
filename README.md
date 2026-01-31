@@ -13,7 +13,8 @@ Finish Date:
     Phase 1 - January 30th, 2026
 
 Hours Spent:
-    Ethan - 8
+    - Ethan - 8
+    - Iurii ~ 10
 
 
 ### Tutorial, LLMs, and other Code used
