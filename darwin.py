@@ -4,7 +4,7 @@ from math import sin, cos, radians
 from random import random
 import turtle
 import time
-
+import logging
 
 MAX_RANGE: float = 4.0
 MAX_RANGE_SQUARED: float = MAX_RANGE * MAX_RANGE
@@ -126,7 +126,7 @@ class Cartesian:
         try:
             return Cartesian(self.x / scalar, self.y / scalar)
         except ZeroDivisionError:
-            print(f"Error: tried to divide Cartesian: {self} by 0\n")
+            logging.error(f"Error: tried to divide Cartesian: {self} by 0\n")
             raise ZeroDivisionError
 
     def __matmul__(self, cartesian: Cartesian) -> float:
@@ -258,7 +258,6 @@ class Creature:
 
 
 def main():
-    log = open("log.txt", "w")
 
     paths: list[str] = [
         "testing/marcher.darwin",
@@ -285,19 +284,14 @@ def main():
     config_screen()
 
     steps: int = 0
-    start = time.time()
+
     while steps < 10000:
-        timer = time.time()
-        if timer - start < STEP_LENGTH:
-            time.sleep(STEP_LENGTH - (timer - start))
-        start = time.time()
 
         for creature in creatures:
             cur = commands[creature.get_species()][creature.get_cursor()]
             if cur[0] == Token.MOVE:
                 # if move would overlap characters or send character outside world then this should do nothing
                 creature.move(cur[1])
-                log.write(f"{creature.get_species()}: {creature.get_theta()}\n")
             elif cur[0] == Token.LEFT:
                 creature.rotate(cur[1])
             elif cur[0] == Token.RIGHT:
