@@ -13,7 +13,7 @@ def main():
     parser = Parser()
     converter = CommandConverter()
 
-    filename = "data/logo_examples/forward_tll.txt"
+    filename = "data/logo_examples/grid.txt"
 
     if not os.path.exists(filename):
         logging.error(f"No file with the filename {filename} was found")

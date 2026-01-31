@@ -49,7 +49,7 @@ class Turtle:
 
 
 """
-Function taking cosine of an angle in degrees
+Function returning cosine of an angle in degrees
 """
 
 
@@ -58,7 +58,7 @@ def cosdeg(theta: float) -> float:
 
 
 """
-Function taking sin of an angle in degrees
+Function return sin of an angle in degrees
 """
 
 
