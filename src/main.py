@@ -13,7 +13,11 @@ def main():
     parser = Parser()
     converter = CommandConverter()
 
+<<<<<<< HEAD
     filename = "data/logo_examples/grid.txt"
+=======
+    filename = "data/logo_examples/hexagon_dash.txt"
+>>>>>>> 8e6ef297d3893d3d64a852d0d276d5ebb13fcb82
 
     if not os.path.exists(filename):
         logging.error(f"No file with the filename {filename} was found")
