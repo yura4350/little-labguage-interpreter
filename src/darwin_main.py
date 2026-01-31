@@ -6,7 +6,8 @@ import time
 from darwin.model.creature import Creature, Cartesian
 
 def main():
-    logging.basicConfig(filename='log.txt')
+    """Main function to run a darwin simulation. Right now, creatures must be hardcoded into main"""
+    logging.basicConfig(filename='phase1_log.txt')
     width = 800
     height = 800
     species_names: list[str] = ["marcher", "complete", "turner"]

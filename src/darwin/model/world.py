@@ -1,5 +1,5 @@
 from .creature import Creature
-from src.darwin.controller.darwin_tokens import Token
+from darwin.controller.darwin_tokens import Token
 from random import random, shuffle
 
 class World:
@@ -58,7 +58,7 @@ class World:
         creature.inc_cursor()
 
     def step(self):
-        """Randomly goes through the active creatures and performs their current instruction"""
+        """Goes through the active creatures in random order and performs their current instruction"""
         shuffle(self.__creatures)
         for creature in self.__creatures:
             self.interpret(creature)

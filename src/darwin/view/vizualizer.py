@@ -1,5 +1,5 @@
 import turtle
-from src.darwin.model.world import World
+from darwin.model.world import World
 
 class Vizualizer():
     """Displays a world on a turtle screen"""
