@@ -3,7 +3,7 @@ from src.darwin.controller.darwin_tokens import Token
 from random import random, shuffle
 
 class World:
-    """Class that stores all of the creatures"""
+    """Class that stores all of the creatures as well as details for the world"""
     
     def __init__(self, commands, width, height):
         self.__creatures: list[Creature] = []
@@ -22,6 +22,7 @@ class World:
         self.__creatures = creatures
         
     def interpret(self, creature):
+        """Interprets a darwin commands and performs the appropriate action on the given creature"""
         cur = self.__commands[creature.get_species()][creature.get_cursor()]
         if cur[0] == Token.MOVE:
             # if move would overlap characters or send character outside world then this should do nothing
@@ -57,7 +58,7 @@ class World:
         creature.inc_cursor()
 
     def step(self):
+        """Randomly goes through the active creatures and performs their current instruction"""
         shuffle(self.__creatures)
         for creature in self.__creatures:
-            print(creature)
             self.interpret(creature)

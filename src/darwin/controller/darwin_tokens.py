@@ -1,6 +1,7 @@
 from enum import Enum
 
 class Token(Enum):
+    """Tokens representing the vocabulary (excluing numerical arguments) of the Darwin language"""
     MOVE = 0
     LEFT = 1
     RIGHT = 2

@@ -1,11 +1,13 @@
 from .darwin_tokens import Token
 
 class Lexer():
+	"""Reads in and processes Darwin source files"""
 	def __init__(self):
 		pass
 
 	@staticmethod
 	def match(lexeme: str) -> Token:
+		"""Generates a Darwin token from the corresponding character sequence"""
 		lexeme = lexeme.lower()
 		if lexeme == "move":
 			return Token.MOVE
@@ -32,12 +34,14 @@ class Lexer():
 		
 	@staticmethod
 	def string_to_num(string: str) -> int | float:
+		"""Converts a string to an equivalent number. Must be given an integer or decimal"""
 		if "." in string:
 			return float(string)
 		return int(string)
 	
 	@staticmethod
 	def is_comment(line: str) -> bool:
+		"""Detects if a line of Darwin source code begins with a comment"""
 		if line[0] == "#":
 			return True
 		return False
@@ -45,6 +49,7 @@ class Lexer():
 
 	@staticmethod
 	def read_source(path: str) -> dict[int, tuple[Token, int | float]]:
+		"""Reads a Darwin sourcefile and processes the commands into tokens and numerical arguments"""
 		commands: dict[int, tuple[Token, int | float]] = {}
 		inc: int = 1
 		with open(path, "r") as infile:
@@ -69,8 +74,8 @@ class Lexer():
 	
 	@staticmethod
 	def lex(species_names: list[str]) -> dict:
+		"""Reads in and processes the programs for a list of species names. The program files must be in the directory: data/darwin_species/"""
 		out = {}
-		folder = "../../../data/darwin_species/"
 		folder = "data/darwin_species/"
 		extension = ".darwin"
 		for species in species_names:

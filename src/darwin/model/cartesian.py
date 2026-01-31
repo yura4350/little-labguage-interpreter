@@ -2,7 +2,15 @@ from __future__ import annotations
 import logging
 
 class Cartesian:
-
+    """
+    A class representing cartesian coordinates to make mathematical operations on 2D positions easier.
+    Supports:
+     - Vector addition
+     - Vector subtraction
+     - Scalar mulitiplication
+     - Scalar division
+     - Dot product (@ operator)
+    """
     def __init__(self, x: float, y: float):
         self.x = x
         self.y = y
@@ -30,4 +38,5 @@ class Cartesian:
         return f"({self.x}, {self.y})"
 
     def as_int_tuple(self):
+        """Returns the coordinates as a tuple[int]"""
         return (int(self.x), int(self.y))

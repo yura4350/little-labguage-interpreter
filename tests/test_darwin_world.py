@@ -21,16 +21,20 @@ def sample_creatures():
     ]
 
 def test_get_width(sample_world):
+    """Verifies that the proper width is returned"""
     assert sample_world.get_width() == 800
 
 def test_get_height(sample_world):
+    """Verifies that the proper height is returned"""
     assert sample_world.get_height() == 800
 
 def test_set_creatures(sample_world, sample_creatures):
+    """Verifies that the proper number of creatures are set"""
     sample_world.set_creatures(sample_creatures)
     assert len(sample_world._World__creatures) == 2
 
 def test_interpret_move(sample_world, sample_creatures):
+    """Verifies that move commands are correctly interpreted"""
     sample_world.set_creatures(sample_creatures)
     creature = sample_creatures[0]
     sample_world.interpret(creature)
@@ -38,6 +42,7 @@ def test_interpret_move(sample_world, sample_creatures):
     assert creature.get_y() == 100
 
 def test_interpret_rotate(sample_world, sample_creatures):
+    """Verifies that rotate commands are correctly interpreted"""
     sample_world.set_creatures(sample_creatures)
     creature = sample_creatures[0]
     sample_world.interpret(creature)
@@ -45,6 +50,7 @@ def test_interpret_rotate(sample_world, sample_creatures):
     assert creature.get_theta() == 90
 
 def test_interpret_infect(sample_world, sample_creatures):
+    """Verifies that infect commands are properly interpreted"""
     sample_world.set_creatures(sample_creatures)
     creature1, creature2 = sample_creatures
     creature1.rotate(-45)
@@ -52,6 +58,7 @@ def test_interpret_infect(sample_world, sample_creatures):
     assert creature2.get_species() == "species1"
 
 def test_step(sample_world, sample_creatures):
+    """Verifies that step commands are properly interpreted"""
     sample_world.set_creatures(sample_creatures)
     sample_world.step()
     # Ensure step runs without errors and creatures are shuffled
