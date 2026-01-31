@@ -1,16 +1,15 @@
-import darwin
-import pytest
+from src.darwin.model.creature import Creature, Cartesian
 
 
-creature1 = darwin.Creature("marcher", 2, darwin.Cartesian(400, 400))
-creature2 = darwin.Creature("complete", 10, darwin.Cartesian(398, 398))
+creature1 = Creature("marcher", 2, Cartesian(400, 400))
+creature2 = Creature("complete", 10, Cartesian(398, 398))
 
 
 def test_move():
-    creature1.move(darwin.Cartesian(10, 15))
+    creature1.move(Cartesian(10, 15))
     assert creature1.get_x() == 410
     assert creature1.get_y() == 415
-    creature1.move(darwin.Cartesian(-10, -15))
+    creature1.move(Cartesian(-10, -15))
     assert creature1.get_x() == 400
     assert creature1.get_y() == 400
 
@@ -57,11 +56,13 @@ def test_sees():
     creature2.rotate(45)
 
 def test_sees_wall():
-    assert not creature1.sees_wall(darwin.WORLD_WIDTH, darwin.WORLD_HEIGHT)
-    creature2.move(darwin.Cartesian(400, 0))
-    assert creature2.sees_wall(darwin.WORLD_WIDTH, darwin.WORLD_HEIGHT)
+    WORLD_WIDTH = 800
+    WORLD_HEIGHT = 800
+    assert not creature1.sees_wall(WORLD_WIDTH, WORLD_HEIGHT)
+    creature2.move(Cartesian(400, 0))
+    assert creature2.sees_wall(WORLD_WIDTH, WORLD_HEIGHT)
     creature1.rotate(135)
-    creature1.move(darwin.Cartesian(-400, -400))
-    assert creature1.sees_wall(darwin.WORLD_WIDTH, darwin.WORLD_HEIGHT)
-    creature1.move(darwin.Cartesian(799, 799))
-    assert not creature1.sees_wall(darwin.WORLD_WIDTH, darwin.WORLD_HEIGHT)
+    creature1.move(Cartesian(-400, -400))
+    assert creature1.sees_wall(WORLD_WIDTH, WORLD_HEIGHT)
+    creature1.move(Cartesian(799, 799))
+    assert not creature1.sees_wall(WORLD_WIDTH, WORLD_HEIGHT)
