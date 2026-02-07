@@ -1,64 +1,58 @@
-from .creature import Creature
-from src.darwin.controller.darwin_tokens import Token
-from random import random, shuffle
+from core.model.world_base import WorldBase
+from random import shuffle
 
-class World:
-    """Class that stores all of the creatures as well as details for the world"""
-    
-    def __init__(self, commands, width, height):
-        self.__creatures: list[Creature] = []
-        self.__width = 800
-        self.__height = 800
-        self.__commands = commands
-    
+class World(WorldBase):
+    def __init__(self, width=800, height=800):
+        self.creatures = []
+        self.commands = []
+        self.width = width
+        self.height = height
+
+    def add_entity(self, entity):
+        self.creatures.append(entity)
+
+    def set_creatures(self, creatures):
+        self.creatures = creatures
+
+    def get_creatures(self):
+        return list(self.creatures)
+
+    def set_program(self, commands):
+        self.commands = commands
+        for creature in self.creatures:
+            creature.set_cursor(1)
+
     def get_width(self):
-        return self.__width
-    
+        return self.width
+
     def get_height(self):
-        return self.__height
-      
-    def set_creatures(self, creatures: list[Creature]) -> None:
-        """Adds a creature to the world"""
-        self.__creatures = creatures
-        
-    def interpret(self, creature):
-        """Interprets a darwin commands and performs the appropriate action on the given creature"""
-        cur = self.__commands[creature.get_species()][creature.get_cursor()]
-        if cur[0] == Token.MOVE:
-            # if move would overlap characters or send character outside world then this should do nothing
-            creature.move(cur[1])
-        elif cur[0] == Token.LEFT:
-            creature.rotate(cur[1])
-        elif cur[0] == Token.RIGHT:
-            creature.rotate(-1 * cur[1])
-        elif cur[0] == Token.INFECT:
-            for i in self.__creatures:
-                if creature.sees(i):
-                    creature.infect(i)
-        elif cur[0] == Token.IFEMPTY:
-            for i in self.__creatures:
-                if creature.sees(i):
-                    creature.set_cursor(int(cur[1]) - 1)
-        elif cur[0] == Token.IFWALL:
-            if creature.sees_wall(self.__width, self.__height):
-                creature.set_cursor(int(cur[1]) - 1)
-        elif cur[0] == Token.IFSAME:
-            for i in self.__creatures:
-                if creature.sees(i) and i.is_same(creature):
-                    creature.set_cursor(int(cur[1]) - 1)
-        elif cur[0] == Token.IFENEMY:
-            for i in self.__creatures:
-                if creature.sees(i) and not i.is_same(creature):
-                    creature.set_cursor(int(cur[1]) - 1)
-        elif cur[0] == Token.IFRANDOM:
-            if random() >= 0.5:
-                creature.set_cursor(int(cur[1]) - 1)
-        elif cur[0] == Token.GO:
-            creature.set_cursor(int(cur[1]) - 1)
-        creature.inc_cursor()
+        return self.height
+
+    def first_visible(self, creature):
+        for other in self.creatures:
+            if other is creature:
+                continue
+            if creature.sees(other):
+                return other
+        return None
+
+    def is_empty_ahead(self, creature):
+        return self.first_visible(creature) is None
+
+    def is_same_ahead(self, creature):
+        other = self.first_visible(creature)
+        return other is not None and other.is_same(creature)
+
+    def is_enemy_ahead(self, creature):
+        other = self.first_visible(creature)
+        return other is not None and not other.is_same(creature)
 
     def step(self):
-        """Goes through the active creatures in random order and performs their current instruction"""
-        shuffle(self.__creatures)
-        for creature in self.__creatures:
-            self.interpret(creature)
+        if not self.commands:
+            return
+        shuffle(self.creatures)
+        for creature in self.creatures:
+            cmd = self.commands[creature.get_cursor() - 1]
+            jumped = cmd.execute(creature, self)
+            if not jumped:
+                creature.inc_cursor()
