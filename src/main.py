@@ -1,33 +1,18 @@
-import os
+from core.config.loader import load_config
 from logo.model.world import World
 from logo.view.screen_view import ScreenView
-from logo.controller.parser import Parser
-from logo.controller.command_converter import CommandConverter
-
-import logging
-
+from logo.view.logo_view import LogoView
+from logo.controller.logo_controller import LogoController
 
 def main():
+    config = load_config("data/logo_config_examples/logo1.json")
+
     world = World()
-    view = ScreenView()
-    parser = Parser()
-    converter = CommandConverter()
+    screen = ScreenView(config.world.width, config.world.height)
+    view = LogoView(screen)
 
-    filename = "data/logo_examples/grid.txt"
-
-    if not os.path.exists(filename):
-        logging.error(f"No file with the filename {filename} was found")
-        return
-
-    tokens = parser.parse(filename)
-
-    commands = converter.convert(tokens)
-
-    for command in commands:
-        command.execute(world, view)
-
-    view.screen.mainloop()
-
+    controller = LogoController(world, view)
+    controller.run(config)
 
 if __name__ == "__main__":
     main()
