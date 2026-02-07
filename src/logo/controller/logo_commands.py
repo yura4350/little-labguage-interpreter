@@ -6,9 +6,8 @@ class ForwardCommand(Command):
         super().__init__()
         self.value = value
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].move(self.value)
+    def execute(self, turtle, world=None):
+        turtle.move(self.value)
 
 
 class BackwardCommand(Command):
@@ -16,9 +15,8 @@ class BackwardCommand(Command):
         super().__init__()
         self.value = -value
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].move(self.value)
+    def execute(self, turtle, world=None):
+        turtle.move(self.value)
 
 
 class LeftTurnCommand(Command):
@@ -26,9 +24,8 @@ class LeftTurnCommand(Command):
         super().__init__()
         self.value = value
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].rotate(self.value)
+    def execute(self, turtle, world=None):
+        turtle.rotate(self.value)
 
 
 class RightTurnCommand(Command):
@@ -36,71 +33,65 @@ class RightTurnCommand(Command):
         super().__init__()
         self.value = -value
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].rotate(self.value)
+    def execute(self, turtle, world=None):
+        turtle.rotate(self.value)
 
 
 class PenUpCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].set_pen_down(False)
+    def execute(self, turtle, world=None):
+        turtle.set_pen_down(False)
 
 
 class PenDownCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].set_pen_down(True)
+    def execute(self, turtle, world=None):
+        turtle.set_pen_down(True)
 
 
 class ShowTurtleCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].set_visible(True)
+    def execute(self, turtle, world=None):
+        turtle.set_visible(True)
 
 
 class HideTurtleCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].set_visible(False)
+    def execute(self, turtle, world=None):
+        turtle.set_visible(False)
 
 
 class HomeCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            turtle = world.turtles[turtle_id]
-            turtle.x = 0
-            turtle.y = 0
+    def execute(self, turtle, world=None):
+        turtle.x = 0
+        turtle.y = 0
+        turtle.heading = 0
 
 
 class StampCommand(Command):
     def __init__(self):
         super().__init__()
 
-    def execute(self, world, view):
-        for turtle_id in world.active_turtle_ids:
-            world.turtles[turtle_id].stamp_requested = True
+    def execute(self, turtle, world=None):
+        turtle.stamp_requested = True
 
 
 class TellCommand(Command):
     def __init__(self, turtle_ids):
         super().__init__()
         self.turtle_ids = turtle_ids
+        self.requires_world = True
 
-    def execute(self, world, view):
+    def execute(self, turtle=None, world=None):
         world.set_active_turtles(self.turtle_ids)
