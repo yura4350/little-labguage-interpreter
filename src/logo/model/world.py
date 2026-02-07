@@ -1,6 +1,7 @@
 from core.model.world_base import WorldBase
 from .turtle import Turtle
 
+
 class World(WorldBase):
     """
     Holds all turtles and manages which ones are active.
@@ -12,6 +13,10 @@ class World(WorldBase):
         self.active_turtle_ids = []
         self.programs = {}   # turtle_id -> list[Command]
         self.cursors = {}    # turtle_id -> current command index
+
+        # Used by Logo to let new turtles join mid-program
+        self.current_program = None
+        self.current_cmd_index = 0
 
         # Create 1 default turtle
         self.create_turtle(1)
@@ -34,6 +39,12 @@ class World(WorldBase):
         for tid in turtle_ids:
             if tid not in self.turtles:
                 self.create_turtle(tid)
+
+            # If a turtle is activated mid-program, let it join at current index
+            if tid not in self.programs and self.current_program is not None:
+                self.programs[tid] = self.current_program
+                self.cursors[tid] = self.current_cmd_index
+
         self.active_turtle_ids = list(turtle_ids)
 
     def get_active_turtles(self):
@@ -49,7 +60,7 @@ class World(WorldBase):
         Darwin-like execution:
         each active turtle executes ONE command per step.
         """
-        for tid in self.active_turtle_ids:
+        for tid in list(self.active_turtle_ids):
             if tid not in self.programs:
                 continue
             commands = self.programs[tid]
@@ -57,5 +68,7 @@ class World(WorldBase):
                 continue
             idx = self.cursors.get(tid, 0)
             command = commands[idx]
-            command.execute(self, None)  # view handled elsewhere
+
+            turtle = self.turtles[tid]
+            command.execute(turtle, self)  # view handled elsewhere
             self.cursors[tid] = (idx + 1) % len(commands)
