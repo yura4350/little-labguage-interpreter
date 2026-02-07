@@ -3,6 +3,7 @@ from logo.controller.command_factory import CommandFactory
 from core.controller.executor import execute_commands
 from core.controller.base_controller import BaseController
 
+
 class LogoController(BaseController):
     def __init__(self, world, view):
         self.world = world
@@ -20,7 +21,14 @@ class LogoController(BaseController):
         return self.factory.build(tokens)
 
     def execute(self, commands, world, view):
-        execute_commands(commands, world, view)
+        # Assign program once after reading it
+        world.current_program = commands
+        world.current_cmd_index = 0
+
+        for tid in world.active_turtle_ids:
+            world.set_program(tid, commands)
+
+        execute_commands(world, view, steps=len(commands))
 
     def run(self, config):
         for program in config.program_files:
