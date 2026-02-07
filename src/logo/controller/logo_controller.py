@@ -1,29 +1,29 @@
-from core.controller.base_controller import BaseController
-from core.model.world_base import WorldBase
-from core.view.view_base import ViewBase
-from core.config.schema import AppConfig
+from logo.controller.lexer import Lexer
+from logo.controller.command_factory import CommandFactory
+from core.controller.executor import execute_commands
 
 class LogoController(BaseController):
-    def __init__(self, world: WorldBase, view: ViewBase):
+    def __init__(self, world, view):
         self.world = world
         self.view = view
+        self.lexer = Lexer()
+        self.factory = CommandFactory()
 
-    def lex(self, program_text: str):
-        """Lex the program text into tokens"""
-        pass
+    def lex(self, program_path: str):
+        return self.lexer.read_source(program_path)
 
     def parse(self, tokens):
-        """Parse the tokens into an AST"""
-        pass
-    
-    def build_commands(self, ast_or_tokens):
-        """Build the commands from the AST or tokens"""
-        pass
+        return tokens
+
+    def build_commands(self, tokens):
+        return self.factory.build(tokens)
 
     def execute(self, commands, world, view):
-        """Execute the commands"""
-        pass
+        execute_commands(commands, world, view)
 
-    def run(self, config: AppConfig):
-        """Run the controller"""
-        pass
+    def run(self, config):
+        for program in config.program_files:
+            tokens = self.lex(program)
+            parsed = self.parse(tokens)
+            commands = self.build_commands(parsed)
+            self.execute(commands, self.world, self.view)
