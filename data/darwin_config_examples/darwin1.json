@@ -1,13 +1,17 @@
 {
-    "app": "darwin",
-    "language": "en",
-    "program_files": ["data/darwin_species/marcher.darwin"],
-    "world": { "width": 800, "height": 800 },
-    "creatures": [
-      { "species": "marcher", "cursor": 1, "pos": [100, 100] }
-    ],
-    "plugin": {
-        "name": "darwin",
-        "settings": {}
+  "app": "darwin",
+  "language": "en",
+  "program_files": ["data/darwin_species/marcher.darwin"],
+  "world": { "width": 800, "height": 800 },
+  "plugin": {
+    "name": "darwin",
+    "settings": {
+      "creatures": [
+        { "species": "marcher", "cursor": 1, "pos": [100, 100], "heading": 0, "color": "red" },
+        { "species": "marcher", "cursor": 1, "pos": [-100, 100], "heading": 90, "color": "blue" },
+        { "species": "marcher", "cursor": 1, "pos": [-100, -100], "heading": 180, "color": "green" },
+        { "species": "marcher", "cursor": 1, "pos": [100, -100], "heading": 270, "color": "purple" }
+      ]
     }
+  }
 }
