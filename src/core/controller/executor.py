@@ -1,9 +1,13 @@
-from core.model.world_base import WorldBase
-from core.view.view_base import ViewBase
+def execute_commands(commands, world, view, steps=None):
+    # assign the same program to all active turtles
+    for tid in world.active_turtle_ids:
+        world.set_program(tid, commands)
 
-def step_loop(world: WorldBase, view: ViewBase, steps: int = 1000):
-    """Step the world and update the view for the given number of steps"""
-    for _ in range(steps):
+    # if steps not provided, run until program length is complete
+    max_steps = steps if steps is not None else len(commands)
+
+    for _ in range(max_steps):
         world.step()
         if view:
+            view.draw(world)
             view.update()
