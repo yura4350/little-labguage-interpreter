@@ -5,5 +5,9 @@
     "world": { "width": 800, "height": 800 },
     "creatures": [
       { "species": "marcher", "cursor": 1, "pos": [100, 100] }
-    ]
-  }
+    ],
+    "plugin": {
+        "name": "darwin",
+        "settings": {}
+    }
+}
