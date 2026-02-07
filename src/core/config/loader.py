@@ -47,10 +47,15 @@ def load_config(path: str) -> AppConfig:
         _validate_file_exists(img)
     
     plugin_raw = raw.get("plugin", {})
-    plugin = PluginConfig(
-        name = plugin_raw.get("name"),
-        settings = plugin_raw.get("settings", {})
-    )
+    
+    # If plugin is not provided, use the app name as the plugin name, settings are empty
+    if plugin_raw is None:
+        plugin = PluginConfig(name=app, settings={})
+    else:
+        plugin = PluginConfig(
+            name=plugin_raw.get("name"),
+            settings=plugin_raw.get("settings", {}),
+        )
 
     return AppConfig(
         app=app,
