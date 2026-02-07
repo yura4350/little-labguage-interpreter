@@ -1,0 +1,11 @@
+{
+    "app": "logo",
+    "language": "en",
+    "program_files": ["data/logo_examples/grid.txt"],
+    "world": { "width": 800, "height": 600 },
+    "turtle": { "home": [0, 0], "image": null },
+    "plugin": {
+        "name": "logo",
+        "settings": {}
+    }
+}
