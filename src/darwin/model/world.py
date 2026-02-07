@@ -1,5 +1,5 @@
 from .creature import Creature
-from darwin.controller.darwin_tokens import Token
+from src.darwin.controller.darwin_tokens import Token
 from random import random, shuffle
 
 class World:
