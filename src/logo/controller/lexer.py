@@ -37,9 +37,9 @@ class Lexer():
     @staticmethod
     def is_comment(line: str) -> bool:
         """Detects if a line of Logo source code begins with a comment"""
-        if line[0] == "#":
-            return True
-        return False
+        if not line:
+            return False
+        return line.lstrip().startswith("#")
     
     @staticmethod
     def string_to_num(string: str) -> int | float:
