@@ -1,12 +1,10 @@
-def execute_commands(commands, world, view, steps=None):
-    # assign the same program to all active turtles
-    for tid in world.active_turtle_ids:
-        world.set_program(tid, commands)
+def execute_commands(world, view, steps=None):
+    max_steps = steps if steps is not None else 0
 
-    # if steps not provided, run until program length is complete
-    max_steps = steps if steps is not None else len(commands)
+    for i in range(max_steps):
+        # store next command index so new turtles can join mid-run
+        world.current_cmd_index = i + 1
 
-    for _ in range(max_steps):
         world.step()
         if view:
             view.draw(world)
