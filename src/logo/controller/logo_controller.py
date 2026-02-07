@@ -1,6 +1,7 @@
 from logo.controller.lexer import Lexer
 from logo.controller.command_factory import CommandFactory
 from core.controller.executor import execute_commands
+from core.controller.base_controller import BaseController
 
 class LogoController(BaseController):
     def __init__(self, world, view):
