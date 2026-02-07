@@ -1,10 +1,7 @@
 {
     "app": "darwin",
     "language": "en",
-    "species_programs": {
-      "marcher": "data/darwin_species/marcher.darwin",
-      "complete": "data/darwin_species/complete.darwin"
-    },
+    "program_files": ["data/darwin_species/marcher.darwin"],
     "world": { "width": 800, "height": 800 },
     "creatures": [
       { "species": "marcher", "cursor": 1, "pos": [100, 100] }
