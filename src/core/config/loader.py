@@ -9,6 +9,11 @@ def _as_int_tuple(value, key: str) -> Tuple[int, int]:
         raise ValueError(f"'{key}' must be a list of two ints")
     return int(value[0]), int(value[1])
 
+def _require_key(raw, key: str):
+    if key not in raw:
+        raise ValueError(f"Missing required key: {key}")
+    return raw[key]
+
 def _validate_file_exists(path: str) -> None:
     if path is None:
         return
@@ -19,8 +24,8 @@ def load_config(path: str) -> AppConfig:
     with open(path, 'r') as f:
         raw = json.load(f)
     
-    app = raw.get("app") # Add error handling
-    language = raw.get("language") # Add error handling
+    app = _require_key(raw, "app")
+    language = _require_key(raw, "language")
 
     world_raw = raw.get("world", {})
     world = WorldConfig(
