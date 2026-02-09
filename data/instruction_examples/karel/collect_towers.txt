@@ -1,0 +1,69 @@
+# Turn Karel 180 degrees around
+define turn_around as
+  turn_left
+  turn_left
+end
+
+# Collects the beepers from every tower by moving along 1st
+# row, calling collect_one_tower at every corner.  The
+# postcondition for this function is that Karel is in the
+# easternmost corner of 1st row facing east.
+define collect_all_beepers as
+   while front_clear do
+      collect_one_tower
+      move
+   end
+   collect_one_tower
+end
+
+# Collects the beepers in a single tower. When collect_one_tower
+# is called, Karel must be on 1st row facing east.  The
+# postcondition for collect_one_tower is that Karel must again
+# be facing east on that same corner.
+define collect_one_tower as
+   turn_left
+   collect_line_of_beepers
+   turn_around
+   move_to_wall
+   turn_left
+end
+
+# Collects a consecutive line of beepers. The end of the beeper
+# line is indicated by a corner that contains no beepers.
+define collect_line_of_beepers as
+   while on_beeper do
+      pick_beeper
+      if front_is_clear then
+         move
+      end
+   end
+end
+
+# Drops all the beepers on the current corner.
+define drop_all_beepers as
+   while have_beepers do
+      put_beeper
+   end
+end
+
+# Returns Karel to its initial position at the corner of 1st
+# Avenue and 1st row, facing east.  The precondition for this
+# function is that Karel must be facing east somewhere on 1st
+# row, which is true at the conclusion of collect_all_beepers.
+define return_home as
+   turn_around
+   move_to_wall
+   turn_around
+end
+
+# Moves Karel forward until it is blocked by a wall.
+define move_to_wall as
+   while front_is_clear do
+      move
+   end
+end
+
+
+collect_all_beepers
+drop_all_beepers
+return_home
