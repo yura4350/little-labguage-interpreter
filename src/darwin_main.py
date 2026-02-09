@@ -17,14 +17,13 @@ def main():
     creatures = []
     for c in creatures_cfg:
         species = c["species"]
-        cursor = c.get("cursor", 1)
         pos = c.get("pos", [0, 0])
         heading = c.get("heading", 0)
         color = c.get("color", "red")
 
         # num_commands will be set after commands are loaded
         creature = Creature(species, 1, Cartesian(pos[0], pos[1]), heading, color)
-        creature.set_cursor(cursor)
+        creature.set_cursor(1)
         creatures.append(creature)
 
     world.set_creatures(creatures)

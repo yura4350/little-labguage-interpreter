@@ -37,17 +37,22 @@ def load_config(path: str) -> AppConfig:
         raise ValueError("World dimensions must be positive")
     
     program_files = raw.get("program_files", [])
+    species = raw.get("species", [])
     images = raw.get("images", [])
     home = _as_int_tuple(raw.get("home", [0, 0]), "home")
 
     # Validate program files and images
     if not isinstance(program_files, list):
         raise ValueError("'program_files' must be a list")
+    if not isinstance(species, list):
+        raise ValueError("'species' must be a list")
     if not isinstance(images, list):
         raise ValueError("'images' must be a list")
     
-    for path in program_files:
-        _validate_file_exists(path)
+    for program in program_files:
+        _validate_file_exists(program)
+    for s in species:
+        _validate_file_exists("data/darwin_species/" + s + ".darwin")
     for img in images:
         _validate_file_exists(img)
     
@@ -67,6 +72,7 @@ def load_config(path: str) -> AppConfig:
         language=language,
         world=world,
         program_files=program_files,
+        species=species,
         images=images,
         home=home,
         plugin=plugin,

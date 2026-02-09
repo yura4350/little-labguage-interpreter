@@ -17,6 +17,7 @@ class AppConfig:
     language: str
     world: WorldConfig
     program_files: List[str]
+    species: List[str]
     images: List[str]
     home: Tuple[int, int]
     plugin: PluginConfig

@@ -4,7 +4,7 @@ from random import shuffle
 class World(WorldBase):
     def __init__(self, width=800, height=800):
         self.creatures = []
-        self.commands = []
+        self.commands = {}
         self.width = width
         self.height = height
 
@@ -14,13 +14,19 @@ class World(WorldBase):
     def set_creatures(self, creatures):
         self.creatures = creatures
 
+    def set_creature_program_lengths(self):
+        if not self.creatures:
+            raise NotImplementedError
+        if not self.commands:
+            raise NotImplementedError
+        for creature in self.creatures:
+            creature.set_num_commands(len(self.commands[creature.get_species()]))
+
     def get_creatures(self):
         return list(self.creatures)
 
-    def set_program(self, commands):
-        self.commands = commands
-        for creature in self.creatures:
-            creature.set_cursor(1)
+    def add_program(self, species, commands):
+        self.commands[species] = commands
 
     def get_width(self):
         return self.width
@@ -52,7 +58,6 @@ class World(WorldBase):
             return
         shuffle(self.creatures)
         for creature in self.creatures:
-            cmd = self.commands[creature.get_cursor() - 1]
-            jumped = cmd.execute(creature, self)
-            if not jumped:
-                creature.inc_cursor()
+            cmd = self.commands[creature.get_species()][creature.get_cursor() - 1]
+            cmd.execute(creature, self)
+            creature.inc_cursor()
