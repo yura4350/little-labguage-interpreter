@@ -1,0 +1,4 @@
+while front_clear do
+  put_beeper
+  move
+end

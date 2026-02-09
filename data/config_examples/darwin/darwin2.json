@@ -1,0 +1,28 @@
+{
+    "app": "darwin",
+    "language": "en",
+    "program_files": [
+      "data/instruction_examples/darwin/creeper.txt",
+      "data/instruction_examples/darwin/flytrap.txt",
+      "data/instruction_examples/darwin/turner.txt"
+    ],
+    "world": { "width": 800, "height": 800 },
+    "plugin": {
+      "name": "darwin",
+      "settings": {
+        "sense_radius": 30,
+        "species_programs": {
+          "creeper": "data/instruction_examples/darwin/creeper.txt",
+          "flytrap": "data/instruction_examples/darwin/flytrap.txt",
+          "turner": "data/instruction_examples/darwin/turner.txt"
+        },
+        "creatures": [
+          { "species": "creeper", "cursor": 1, "pos": [100, 100], "heading": 0, "color": "red" },
+          { "species": "creeper", "cursor": 1, "pos": [-100, 100], "heading": 90, "color": "orange" },
+          { "species": "flytrap", "cursor": 1, "pos": [-120, -80], "heading": 180, "color": "green" },
+          { "species": "flytrap", "cursor": 1, "pos": [120, -100], "heading": 270, "color": "blue" },
+          { "species": "turner", "cursor": 1, "pos": [0, 0], "heading": 45, "color": "purple" }
+        ]
+      }
+    }
+  }

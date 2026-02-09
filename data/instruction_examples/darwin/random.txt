@@ -1,0 +1,21 @@
+# Random
+# Everything it does is by chance.
+
+ifrandom 4
+infect
+go 1
+
+ifrandom 7
+left 90
+go 1
+
+ifrandom 10
+right 90
+go 1
+
+ifrandom 13
+move 20
+go 1
+
+move -20
+go 1

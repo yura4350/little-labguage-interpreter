@@ -5,9 +5,9 @@ from logo.view.logo_view import LogoView
 from logo.controller.logo_controller import LogoController
 
 def main():
-    config = load_config("data/logo_config_examples/logo1.json")
+    config = load_config("data/config_examples/logo/logo1.json")
 
-    world = World()
+    world = World(config.world.width, config.world.height)
     screen = ScreenView(config.world.width, config.world.height)
     view = LogoView(screen)
 

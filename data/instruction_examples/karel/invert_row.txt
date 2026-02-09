@@ -1,0 +1,14 @@
+# picks up a beeper if one is present 
+# puts down a beeper otherwise 
+define invert_beeper as
+   if beepers_present then
+      pick_beeper
+   else
+      put_beeper()
+   end
+end
+
+while front_clear do
+  invert_beeper
+  move
+end

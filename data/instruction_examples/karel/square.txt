@@ -1,0 +1,6 @@
+iterate 4 times
+  put_beeper
+  move
+  turn_left
+end
+

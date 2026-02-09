@@ -1,0 +1,16 @@
+define turn_right as
+  turn_left
+  turn_left
+  turn_left
+end
+
+move
+pick_beeper
+move
+turn_left
+move
+turn_right
+move
+move
+put_beeper
+move
