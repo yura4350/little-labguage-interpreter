@@ -1,7 +1,7 @@
 {
   "app": "darwin",
   "language": "en",
-  "program_files": ["data/instruction_examples/darwin_species/marcher.darwin"],
+  "program_files": ["data/instruction_examples/darwin/marcher.txt"],
   "world": { "width": 800, "height": 800 },
   "plugin": {
     "name": "darwin",
