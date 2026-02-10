@@ -1,16 +1,19 @@
 {
   "app": "darwin",
   "language": "en",
-  "program_files": ["data/instruction_examples/darwin/marcher.txt"],
+  "species": [
+    "turner",
+    "marcher"
+  ],
   "world": { "width": 800, "height": 800 },
   "plugin": {
     "name": "darwin",
     "settings": {
       "creatures": [
-        { "species": "marcher", "cursor": 1, "pos": [100, 100], "heading": 0, "color": "red" },
-        { "species": "marcher", "cursor": 1, "pos": [-100, 100], "heading": 90, "color": "blue" },
-        { "species": "marcher", "cursor": 1, "pos": [-100, -100], "heading": 180, "color": "green" },
-        { "species": "marcher", "cursor": 1, "pos": [100, -100], "heading": 270, "color": "purple" }
+        { "species": "marcher", "pos": [100, 100], "heading": 0, "color": "red" },
+        { "species": "marcher", "pos": [-100, 100], "heading": 90, "color": "red" },
+        { "species": "marcher", "pos": [-100, -100], "heading": 180, "color": "red" },
+        { "species": "turner", "pos": [100, -100], "heading": 270, "color": "blue" }
       ]
     }
   }

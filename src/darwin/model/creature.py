@@ -13,20 +13,24 @@ class Creature(EntityBase):
         num_commands: int,
         cartesian: Cartesian,
         theta: float = 0,
-        color="red",
+        vision_range: int = 1,
+        vision_width: float = 1,
+        color: str = "red",
     ):
         self.__species: str = species
         self.__cursor: int = 1
         self.__num_commands: int = num_commands
-        self.x = cartesian.x
-        self.y = cartesian.y
+        self.x = floor(cartesian.x) + 0.5
+        self.y = floor(cartesian.y) + 0.5
         self.heading = theta
+        self.range = vision_range
+        self.half_vision_width = vision_width / 2
         self.color = color
 
     # EntityBase API
     def move(self, value: float):
-        self.x += value * cosdeg(self.heading)
-        self.y += value * sindeg(self.heading)
+        self.x += round(value * cosdeg(self.heading))
+        self.y += round(value * sindeg(self.heading))
 
     def rotate(self, value: float):
         self.heading = (self.heading + value) % 360
@@ -64,12 +68,18 @@ class Creature(EntityBase):
 
     def get_theta(self):
         return self.heading
+    
+    def get_vision_width(self):
+        return self.half_vision_width * self.half_vision_width
 
     def set_species(self, species: str):
         self.__species = species
 
     def set_cursor(self, cursor: int):
         self.__cursor = cursor
+
+    def set_color(self, color: str):
+        self.color = color
 
     def inc_cursor(self):
         """Increments cursor and loops to 1 if past program end."""
@@ -80,13 +90,10 @@ class Creature(EntityBase):
     def dist_squared(self, other: Creature):
         """Returns the squared distance to another creature."""
         return (self.get_x() - other.get_x()) ** 2 + (self.get_y() - other.get_y()) ** 2
-
-    def max_range(self):
+    
+    def max_range(self) -> Cartesian:
         """Returns the location of the edge of the creature's FOV."""
-        return Cartesian(
-            self.get_x() + MAX_RANGE * cosdeg(self.get_theta()),
-            self.get_y() + MAX_RANGE * sindeg(self.get_theta()),
-        )
+        return Cartesian(self.get_x() + self.range * cosdeg(self.get_theta()), self.get_y() + self.range * sindeg(self.get_theta()))
 
     def infect(self, creature: Creature) -> None:
         creature.set_species(self.__species)
@@ -105,10 +112,10 @@ class Creature(EntityBase):
         proj_compliment = a - proj_a_to_v
 
         h_squared = proj_a_to_v @ proj_a_to_v
-        if h_squared > MAX_RANGE_SQUARED:
+        if h_squared > self.range * self.range:
             return False
         d_squared = proj_compliment @ proj_compliment
-        if d_squared > TAU_SQUARED:
+        if d_squared > self.half_vision_width * self.half_vision_width:
             return False
         return True
 

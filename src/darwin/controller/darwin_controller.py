@@ -19,13 +19,28 @@ class DarwinController(BaseController):
     def build_commands(self, tokens):
         return self.factory.build(tokens)
 
-    def execute(self, commands, world, view):
-        world.set_program(commands)
-        execute_commands(world, view, steps=1000) # Fix the number of steps laterS
+    def execute(self, world, view, steps=1000):
+        # execute_commands(world, view, steps=1000) # Fix the number of steps laterS
+        for i in range(steps):
+            world.step()
+            if view:
+                view.draw(world)
+                view.update()
+
+    def add_program(self, species, commands, world):
+        world.add_program(species, commands)
+
+    def add_species(self, species, commands, world):
+        self.add_program(species, commands, world)
+        world.add_color(species)
 
     def run(self, config):
-        for program in config.program_files:
-            tokens = self.lex(program)
+        for species in config.species:
+            tokens = self.lex("data/darwin_species/"+species+".darwin")
             parsed = self.parse(tokens)
             commands = self.build_commands(parsed)
-            self.execute(commands, self.world, self.view)
+            self.add_species(species, commands, self.world)
+
+        self.world.set_creature_program_lengths()
+        self.world.set_creature_colors()
+        self.execute(self.world, self.view)

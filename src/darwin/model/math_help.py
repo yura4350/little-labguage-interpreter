@@ -1,4 +1,4 @@
-from math import sin, cos, radians
+from math import sin, cos, radians, floor
 
 MAX_RANGE: float = 4.0
 MAX_RANGE_SQUARED: float = MAX_RANGE * MAX_RANGE
