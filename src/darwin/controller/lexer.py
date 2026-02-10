@@ -1,9 +1,5 @@
 from .tokens import Token
-
-# Make a folder in core to store custom exceptions
-class TokenError(Exception):
-    def __init__(self, message):
-        super().__init__("\n\n\t" + message + "\n")
+from core.exceptions.token_exception import TokenError
 
 class Lexer():
     """Reads in and processes Darwin source files"""
