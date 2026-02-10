@@ -30,14 +30,17 @@ class DarwinController(BaseController):
     def add_program(self, species, commands, world):
         world.add_program(species, commands)
 
+    def add_species(self, species, commands, world):
+        self.add_program(species, commands, world)
+        world.add_color(species)
+
     def run(self, config):
         for species in config.species:
-            print(species)
             tokens = self.lex("data/darwin_species/"+species+".darwin")
             parsed = self.parse(tokens)
-            print(parsed)
             commands = self.build_commands(parsed)
-            self.add_program(species, commands, self.world)
+            self.add_species(species, commands, self.world)
 
         self.world.set_creature_program_lengths()
+        self.world.set_creature_colors()
         self.execute(self.world, self.view)

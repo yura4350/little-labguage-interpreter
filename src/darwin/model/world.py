@@ -17,7 +17,6 @@ class World(WorldBase):
         self.creatures = creatures
 
     def set_creature_program_lengths(self):
-
         if not self.commands:
             raise NotImplementedError
         for creature in self.creatures:
@@ -27,7 +26,10 @@ class World(WorldBase):
         if not self.creatures:
             raise NotImplementedError
         for creature in self.creatures:
+            creature.set_color(self.colors[creature.get_species()])
 
+    def add_color(self, species):
+        self.colors[species] = self.__random_color()
 
     def get_creatures(self):
         return list(self.creatures)
@@ -70,12 +72,13 @@ class World(WorldBase):
             creature.inc_cursor()
 
     # Von Neumann PRNG algorithm with 8bit seed
-    def von_neumann(self):
+    def __von_neumann(self):
         out = ((self.color_seed * self.color_seed) & (0b111111110000)) >> 4
         self.color_seed = out
         return out
     
-    def random_color(self):
-        red = self.von_neumann()
-        green = self.von_neumann()
-        blue = self.von_neumann()
+    def __random_color(self):
+        red = self.__von_neumann()
+        green = self.__von_neumann()
+        blue = self.__von_neumann()
+        return '#' + hex((red << 16) + (green << 8) + blue)[2:]

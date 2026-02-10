@@ -13,7 +13,7 @@ class Creature(EntityBase):
         num_commands: int,
         cartesian: Cartesian,
         theta: float = 0,
-        color="red",
+        color: str = "red",
     ):
         self.__species: str = species
         self.__cursor: int = 1
@@ -70,6 +70,9 @@ class Creature(EntityBase):
 
     def set_cursor(self, cursor: int):
         self.__cursor = cursor
+
+    def set_color(self, color: str):
+        self.color = color
 
     def inc_cursor(self):
         """Increments cursor and loops to 1 if past program end."""
