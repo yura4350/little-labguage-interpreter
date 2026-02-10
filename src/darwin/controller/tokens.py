@@ -12,4 +12,5 @@ class Token(Enum):
     IFENEMY = 7
     IFRANDOM = 8
     GO = 9
-    ERROR = 10
+    SETSHAPE = 10
+    ERROR = 11

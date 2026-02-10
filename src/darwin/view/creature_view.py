@@ -9,3 +9,4 @@ class CreatureView:
     def update(self, creature):
         self.t.setheading(creature.heading)
         self.t.goto(creature.x, creature.y)
+        self.t.shape(creature.get_shape())

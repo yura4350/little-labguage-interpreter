@@ -1,5 +1,10 @@
 from .tokens import Token
 
+# Make a folder in core to store custom exceptions
+class TokenError(Exception):
+    def __init__(self, message):
+        super().__init__("\n\n\t" + message + "\n")
+
 class Lexer():
     """Reads in and processes Darwin source files"""
     def __init__(self):
@@ -29,6 +34,8 @@ class Lexer():
             return Token.IFRANDOM
         if lexeme == "go":
             return Token.GO
+        if lexeme == "setshape":
+            return Token.SETSHAPE
         else:
             return Token.ERROR
 
@@ -57,12 +64,12 @@ class Lexer():
                     continue
                 lexemes = line.split()
                 if len(lexemes) > 2:
-                    continue
+                    raise TokenError(f"Error: Illegal number of symbols on line {inc} in file: '{path}'. Lines should contain one command followed by an optional argument.")
                 if len(lexemes) < 1:
                     continue
                 command = Lexer.match(lexemes[0])
                 if command == Token.ERROR:
-                    continue
+                    raise TokenError(f"Error: Unrecognized command on line {inc} in file: '{path}'.")
                 if command == Token.INFECT:
                     arg = 0
                 else:

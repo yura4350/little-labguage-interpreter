@@ -6,7 +6,7 @@ from darwin.controller.darwin_controller import DarwinController
 from darwin.model.creature import Creature, Cartesian
 
 def main():
-    config = load_config("data/darwin_config_examples/darwin1.json")
+    config = load_config("data/config_examples/darwin/darwin1.json")
 
     world = World(config.world.width, config.world.height)
     screen = ScreenView(config.world.width, config.world.height)

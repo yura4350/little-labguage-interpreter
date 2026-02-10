@@ -16,6 +16,7 @@ class Creature(EntityBase):
         vision_range: int = 1,
         vision_width: float = 1,
         color: str = "red",
+        shape: str = "triangle"
     ):
         self.__species: str = species
         self.__cursor: int = 1
@@ -26,6 +27,7 @@ class Creature(EntityBase):
         self.range = vision_range
         self.half_vision_width = vision_width / 2
         self.color = color
+        self.shape = shape
 
     # EntityBase API
     def move(self, value: float):
@@ -71,6 +73,9 @@ class Creature(EntityBase):
     
     def get_vision_width(self):
         return self.half_vision_width * self.half_vision_width
+    
+    def get_shape(self):
+        return self.shape
 
     def set_species(self, species: str):
         self.__species = species
@@ -80,6 +85,12 @@ class Creature(EntityBase):
 
     def set_color(self, color: str):
         self.color = color
+
+    def set_shape(self, shape: str):
+        self.shape = shape
+
+    def set_num_commands(self, num_commands: int):
+        self.__num_commands = num_commands
 
     def inc_cursor(self):
         """Increments cursor and loops to 1 if past program end."""
@@ -143,6 +154,3 @@ class Creature(EntityBase):
         ):
             return True
         return False
-    
-    def set_num_commands(self, num_commands: int):
-        self.__num_commands = num_commands

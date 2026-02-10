@@ -2,7 +2,7 @@ from .tokens import Token
 from .darwin_commands import (
     MoveCommand, LeftCommand, RightCommand, InfectCommand,
     IfEmptyCommand, IfWallCommand, IfSameCommand, IfEnemyCommand,
-    IfRandomCommand, GoCommand
+    IfRandomCommand, GoCommand, SetShapeCommand
 )
 
 class CommandFactory:
@@ -18,6 +18,7 @@ class CommandFactory:
             Token.IFENEMY: (IfEnemyCommand, 1),
             Token.IFRANDOM: (IfRandomCommand, 1),
             Token.GO: (GoCommand, 1),
+            Token.SETSHAPE: (SetShapeCommand, 1)
         }
 
     def build(self, token_map: dict[int, tuple[Token, int | float]]):

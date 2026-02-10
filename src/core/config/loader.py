@@ -4,6 +4,8 @@ from typing import Any, Dict, Tuple, List
 
 from .schema import AppConfig, WorldConfig, PluginConfig
 
+DARWIN_DEFAULT_SPECIES_PATH = "data/instruction_examples/darwin/"
+
 def _as_int_tuple(value, key: str) -> Tuple[int, int]:
     if not isinstance(value, list) or len(value) != 2:
         raise ValueError(f"'{key}' must be a list of two ints")
@@ -41,6 +43,10 @@ def load_config(path: str) -> AppConfig:
     images = raw.get("images", [])
     home = _as_int_tuple(raw.get("home", [0, 0]), "home")
 
+    species_path = raw.get("species_path")
+    if not species_path:
+        species_path = DARWIN_DEFAULT_SPECIES_PATH 
+
     # Validate program files and images
     if not isinstance(program_files, list):
         raise ValueError("'program_files' must be a list")
@@ -52,7 +58,7 @@ def load_config(path: str) -> AppConfig:
     for program in program_files:
         _validate_file_exists(program)
     for s in species:
-        _validate_file_exists("data/darwin_species/" + s + ".darwin")
+        _validate_file_exists(species_path + s + ".txt")
     for img in images:
         _validate_file_exists(img)
     
@@ -73,6 +79,7 @@ def load_config(path: str) -> AppConfig:
         world=world,
         program_files=program_files,
         species=species,
+        species_path=species_path,
         images=images,
         home=home,
         plugin=plugin,

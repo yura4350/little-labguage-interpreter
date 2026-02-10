@@ -96,3 +96,11 @@ class GoCommand(Command):
     def execute(self, creature, world=None):
         creature.set_cursor(self.target)
         return True
+    
+class SetShapeCommand(Command):
+    def __init__(self, shape):
+        super().__init__()
+        self.shape = shape
+    def execute(self, creature, world=None):
+        creature.set_shape(self.shape)
+        return True

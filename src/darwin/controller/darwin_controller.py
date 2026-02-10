@@ -36,7 +36,7 @@ class DarwinController(BaseController):
 
     def run(self, config):
         for species in config.species:
-            tokens = self.lex("data/darwin_species/"+species+".darwin")
+            tokens = self.lex(config.species_path + species + ".txt")
             parsed = self.parse(tokens)
             commands = self.build_commands(parsed)
             self.add_species(species, commands, self.world)

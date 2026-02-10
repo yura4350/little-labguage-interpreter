@@ -8,7 +8,7 @@ class World(WorldBase):
         self.commands = {}
         self.width = width
         self.height = height
-        self.color_seed = 200 # 8-bit number
+        self.__color_seed = 200 # 8-bit number
 
     def add_entity(self, entity):
         self.creatures.append(entity)
@@ -73,8 +73,8 @@ class World(WorldBase):
 
     # Von Neumann PRNG algorithm with 8bit seed
     def __von_neumann(self):
-        out = ((self.color_seed * self.color_seed) & (0b111111110000)) >> 4
-        self.color_seed = out
+        out = ((self.__color_seed * self.__color_seed) & (0b111111110000)) >> 4
+        self.__color_seed = out
         return out
     
     def __random_color(self):
