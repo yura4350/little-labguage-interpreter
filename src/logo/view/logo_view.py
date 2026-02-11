@@ -1,8 +1,8 @@
-from core.view_base import ViewBase
-from .screen_view import ScreenView
+from core.view.view_base import ViewBase
+from .screen_view import TurtleScreenView
 
 class LogoView(ViewBase):
-    def __init__(self, screen_view: ScreenView):
+    def __init__(self, screen_view: TurtleScreenView):
         self.screen_view = screen_view
 
     def draw(self, world):

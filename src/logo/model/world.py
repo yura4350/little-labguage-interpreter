@@ -3,7 +3,7 @@ from core.model.world_base import WorldBase
 from .turtle import Turtle
 
 
-class World(WorldBase):
+class TurtleWorld(WorldBase):
     """
     Holds all turtles and manages which ones are active.
     Supports per-turtle programs (Darwin-like execution).

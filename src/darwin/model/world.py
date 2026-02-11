@@ -1,7 +1,7 @@
 from core.model.world_base import WorldBase
 from random import shuffle
 
-class World(WorldBase):
+class DarwinWorld(WorldBase):
     def __init__(self, width=800, height=800):
         self.creatures = []
         self.colors = {}

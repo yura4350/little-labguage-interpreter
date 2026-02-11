@@ -1,7 +1,7 @@
 from turtle import Screen
 from .creature_view import CreatureView
 
-class ScreenView:
+class DarwinScreenView:
     def __init__(self, width=800, height=800):
         self.screen = Screen()
         self.screen.setup(width, height)
