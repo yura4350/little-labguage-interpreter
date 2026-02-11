@@ -1,8 +1,8 @@
 from core.view_base import ViewBase
-from .screen_view import ScreenView
+from .screen_view import DarwinScreenView
 
 class DarwinView(ViewBase):
-    def __init__(self, screen_view: ScreenView):
+    def __init__(self, screen_view: DarwinScreenView):
         self.screen_view = screen_view
 
     def draw(self, world):
