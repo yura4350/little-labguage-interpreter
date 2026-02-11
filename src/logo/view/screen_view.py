@@ -2,7 +2,7 @@ from turtle import Screen
 from .turtle_view import TurtleView
 
 
-class TurtleScreenView:
+class LogoScreenView:
     """
     Manages the screen.
     Responsible for the window, background, and managing the list of TurtleViews
