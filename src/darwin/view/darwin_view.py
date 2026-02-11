@@ -1,4 +1,4 @@
-from core.view_base import ViewBase
+from core.view.view_base import ViewBase
 from .screen_view import DarwinScreenView
 
 class DarwinView(ViewBase):
