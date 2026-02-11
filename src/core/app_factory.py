@@ -1,6 +1,6 @@
 from core.config.schema import AppConfig
-from logo.bootstrap import build_logo_app
-from darwin.bootstrap import build_darwin_app
+from logo.builder import build_logo_app
+from darwin.builder import build_darwin_app
 
 _BUILDERS = {
     "logo": build_logo_app,
