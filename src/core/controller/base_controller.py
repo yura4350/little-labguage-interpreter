@@ -27,18 +27,10 @@ class BaseController(ABC):
     def run(self, config: AppConfig):
         """Run the controller"""
         pass
-
+    
+    @abstractmethod
     def run_steps(self, world, view, steps: int | None = None):
         """
         Shared execution loop
         """
-        max_steps = steps if steps is not None else 0
-        for i in range(max_steps):
-            # keep compatibility with Logo world
-            if hasattr(world, "current_cmd_index"):
-                world.current_cmd_index = i + 1
-
-            world.step()
-            if view:
-                view.draw(world)
-                view.update()
+        pass
