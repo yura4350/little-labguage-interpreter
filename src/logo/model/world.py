@@ -1,3 +1,4 @@
+from turtle import width
 from core.model.world_base import WorldBase
 from .turtle import Turtle
 
@@ -8,7 +9,7 @@ class World(WorldBase):
     Supports per-turtle programs (Darwin-like execution).
     """
 
-    def __init__(self):
+    def __init__(self, width=800, height=600):
         self.turtles = {}
         self.active_turtle_ids = []
         self.programs = {}   # turtle_id -> list[Command]
@@ -17,6 +18,9 @@ class World(WorldBase):
         # Used by Logo to let new turtles join mid-program
         self.current_program = None
         self.current_cmd_index = 0
+
+        self.width = width
+        self.height = height
 
         # Create 1 default turtle
         self.create_turtle(1)
