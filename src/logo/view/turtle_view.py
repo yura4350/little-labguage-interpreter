@@ -11,7 +11,8 @@ class TurtleView:
         self.t = Turtle()
         self.t.hideturtle()
         self.t.speed(0)
-        self.t.pendown()
+        self._initialized = False
+        self.t.penup()  # start safe
 
         if default_shape:
             self.t.shape(default_shape)
@@ -26,14 +27,18 @@ class TurtleView:
         else:
             self.t.hideturtle()
 
-        if state.is_pen_down:
-            self.t.pendown()
-        else:
+        if not self._initialized:
             self.t.penup()
-
-        self.t.setheading(state.heading)
-        self.t.goto(state.x, state.y)
-
+            self.t.setheading(state.heading)
+            self.t.goto(state.x, state.y)
+            self._initialized = True
+        else:
+            if state.is_pen_down:
+                self.t.pendown()
+            else:
+                self.t.penup()
+            self.t.setheading(state.heading)
+            self.t.goto(state.x, state.y)
     def stamp(self):
         """
         Leaves a permanent copy of the turtle's current shape
