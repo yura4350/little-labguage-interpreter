@@ -38,3 +38,4 @@ class DefToken(Token):
 class DevToken(Token):
     """Tokens used to handle the lexing and parsing of Karel source files"""
     ERROR = auto()
+    CUSTOM_CALL = auto()

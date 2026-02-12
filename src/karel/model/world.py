@@ -9,6 +9,8 @@ from core.exceptions.command_not_found_exception import CommandNotFoundError
 class KarelWorld(WorldBase):
     def __init__(self, robot=None, width=800, height=800):
         self.commands: dict[str, list[Command]] = {}
+        self.main: list[Command] = None
+        self.cursor = 0
         self.tiles: Tile = []
         self.robot: Robot = robot
         self.width = width
@@ -36,6 +38,9 @@ class KarelWorld(WorldBase):
         # setting user defined start location for robot
         self.tiles[start_pos[0]][start_pos[1]].set_robot(True)
 
+    def set_main(self, main: list[Command]):
+        self.main = main
+
     def move_robot(self, new_pos: tuple[int]):
         cur_pos = self.robot.get_position()
         self.tiles[cur_pos[0]][cur_pos[1]].set_robot(False)
@@ -57,8 +62,12 @@ class KarelWorld(WorldBase):
     def get_height(self):
         return self.height
 
-    def get_tile(self, x, y):
+    def get_tile(self, x, y) -> Tile:
         return self.tiles[x][y]
+    
+    def step(self):
+        self.main[self.cursor].execute()
+        self.cursor += 1
 
     # Von Neumann PRNG algorithm with 8bit seed
     def __von_neumann(self):

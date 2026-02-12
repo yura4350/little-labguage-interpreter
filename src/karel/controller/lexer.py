@@ -82,6 +82,7 @@ class Lexer():
     def read_source(path: str) -> list:
         """Reads a Darwin sourcefile and processes the commands into tokens and numerical arguments"""
         tokens: list[tuple[Token | int | str, int]] = []
+        nameset: set[str] = set()
         linenum: int = 1
 
         num: bool = False
@@ -103,13 +104,16 @@ class Lexer():
                         inc += 1
                         continue
                     elif name:
-                        lexeme
                         if Lexer._valid_name(lexeme):
                             tokens.append((lexeme, linenum))
+                            nameset.add(lexeme)
                             name = False
                             inc += 1
                             continue
-                    token = Lexer.match(lexeme)
+                    if lexeme in nameset:
+                        token = lexeme
+                    else:
+                        token = Lexer.match(lexeme)
                     if token == Token.ERROR:
                         raise TokenError(f"Error: Unrecognized token {lexeme} on line {linenum} in file: '{path}'.")
                     elif token == FlowToken.ITERATE:

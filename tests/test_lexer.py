@@ -1,5 +1,5 @@
 from src.darwin.controller.lexer import Lexer
-from src.darwin.controller.darwin_tokens import Token
+from src.darwin.controller.tokens import Token
 
 def test_is_comment():
     """Verify that lexer properly detects comments"""
