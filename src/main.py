@@ -15,7 +15,7 @@ from src.core.app_factory import build_app
 
 def main() -> None:
     project_root = Path(__file__).resolve().parents[1]
-    config_path = project_root / "data/config_examples/darwin/darwin1_es.json"
+    config_path = project_root / "data/config_examples/logo/logo1_es.json"
 
     config = load_config(str(config_path))
     world, screen, view, controller = build_app(config)

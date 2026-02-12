@@ -2,7 +2,7 @@
     "app": "logo",
     "language": "es",
     "program_files": ["data/instruction_examples/logo/square_es.txt"],
-    "home": [0, 0],
+    "home": [120, -120],
     "world": { "width": 800, "height": 600 },
     "plugin": {
         "name": "logo",
