@@ -14,10 +14,10 @@
       "species": ["marcher", "turner"],
       "species_path": "data/instruction_examples/darwin/",
       "assets": {
-        "default_image": "data/assets/darwin/turtle.png",
+        "default_image": "data/assets/darwin/turtle.gif",
         "species_images": {
-          "marcher": "data/assets/darwin/car.png",
-          "turner": "data/assets/darwin/cow.png"
+          "marcher": "data/assets/darwin/car.gif",
+          "turner": "data/assets/darwin/cow.gif"
         }
       },
       "creatures": [

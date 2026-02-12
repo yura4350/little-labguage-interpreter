@@ -8,7 +8,7 @@
         "name": "logo",
         "settings": {
         "assets": {
-            "default_image": "data/assets/logo/turtle.png"
+            "default_image": "data/assets/logo/turtle.gif"
         }
         }
     }

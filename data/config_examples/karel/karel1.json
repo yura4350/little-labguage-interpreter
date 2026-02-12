@@ -9,9 +9,9 @@
     "settings": {
       "block_size": 40,
       "assets": {
-        "default_robot_image": "data/assets/karel/turtle.png",
+        "default_robot_image": "data/assets/karel/turtle.gif",
         "robot_images": {
-          "1": "data/assets/karel/rocketship.png"
+          "1": "data/assets/karel/rocketship.gif"
         }
       },
       "robots": [
