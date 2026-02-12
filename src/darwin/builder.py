@@ -28,7 +28,7 @@ def build_darwin_app(config: AppConfig):
     creatures = []
     for c in creatures_cfg:
         species = c["species"]
-        pos = c.get("pos", [0, 0])
+        pos = c.get("pos", list(config.home))
         heading = c.get("heading", 0)
         color = c.get("color", "red")
         cursor = c.get("cursor", 1)
