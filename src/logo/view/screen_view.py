@@ -3,29 +3,23 @@ from .turtle_view import TurtleView
 
 
 class LogoScreenView:
-    """
-    Manages the screen.
-    Responsible for the window, background, and managing the list of TurtleViews
-    """
-
-    def __init__(self, width=800, height=600):
+    def __init__(self, width=800, height=600, default_shape=None):
         self.screen = Screen()
         self.screen.setup(width, height)
         self.screen.title("Interpreter: Logo")
 
+        self.default_shape = default_shape
         self.active_turtle_views = {}
 
-    def get_or_create_view(self, turtle_id):
-        """
-        Returns the TurtleView for a specific ID.
-        If TurtleView doesn't exist, creates it
-        """
-        if turtle_id not in self.active_turtle_views:
-            new_turtle_view = TurtleView(turtle_id)
-            self.active_turtle_views[turtle_id] = new_turtle_view
+        if self.default_shape:
+            self.screen.addshape(self.default_shape)
 
+    def get_or_create_view(self, turtle_id):
+        if turtle_id not in self.active_turtle_views:
+            self.active_turtle_views[turtle_id] = TurtleView(
+                turtle_id, default_shape=self.default_shape
+            )
         return self.active_turtle_views[turtle_id]
 
     def refresh(self):
-        """Tells the screen to render the latest changes."""
         self.screen.update()

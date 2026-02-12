@@ -2,10 +2,14 @@
     "app": "logo",
     "language": "en",
     "program_files": ["data/instruction_examples/logo/grid.txt"],
+    "home": [0, 0],
     "world": { "width": 800, "height": 600 },
-    "turtle": { "home": [0, 0], "image": null },
     "plugin": {
         "name": "logo",
-        "settings": {}
+        "settings": {
+        "assets": {
+            "default_image": "data/assets/logo/turtle.gif"
+        }
+        }
     }
 }

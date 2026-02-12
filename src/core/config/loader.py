@@ -39,32 +39,9 @@ def load_config(path: str) -> AppConfig:
         raise ValueError("World dimensions must be positive")
     
     program_files = raw.get("program_files", [])
-    species = raw.get("species", [])
-    images = raw.get("images", [])
     home = _as_int_tuple(raw.get("home", [0, 0]), "home")
 
-    species_path = raw.get("species_path")
-    if not species_path:
-        species_path = DARWIN_DEFAULT_SPECIES_PATH 
-
-    # Validate program files and images
-    if not isinstance(program_files, list):
-        raise ValueError("'program_files' must be a list")
-    if not isinstance(species, list):
-        raise ValueError("'species' must be a list")
-    if not isinstance(images, list):
-        raise ValueError("'images' must be a list")
-    
-    for program in program_files:
-        _validate_file_exists(program)
-    for s in species:
-        _validate_file_exists(species_path + s + ".txt")
-    for img in images:
-        _validate_file_exists(img)
-    
     plugin_raw = raw.get("plugin", {})
-    
-    # If plugin is not provided, use the app name as the plugin name, settings are empty
     if plugin_raw is None:
         plugin = PluginConfig(name=app, settings={})
     else:
@@ -73,6 +50,24 @@ def load_config(path: str) -> AppConfig:
             settings=plugin_raw.get("settings", {}),
         )
 
+    plugin_settings = plugin.settings if isinstance(plugin.settings, dict) else {}
+
+    # Darwin-compatible fallback: read species/species_path from top-level first,
+    # then plugin.settings if missing.
+    species = raw.get("species", plugin_settings.get("species", []))
+    species_path = raw.get("species_path", plugin_settings.get("species_path", DARWIN_DEFAULT_SPECIES_PATH))
+
+    if not isinstance(program_files, list):
+        raise ValueError("'program_files' must be a list")
+    if not isinstance(species, list):
+        raise ValueError("'species' must be a list")
+
+    for program in program_files:
+        _validate_file_exists(program)
+
+    for s in species:
+        _validate_file_exists(species_path + s + ".txt")
+
     return AppConfig(
         app=app,
         language=language,
@@ -80,8 +75,6 @@ def load_config(path: str) -> AppConfig:
         program_files=program_files,
         species=species,
         species_path=species_path,
-        images=images,
         home=home,
         plugin=plugin,
     )
-    
