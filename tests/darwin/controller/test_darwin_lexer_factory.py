@@ -44,3 +44,36 @@ def test_command_factory_builds_expected_command_classes():
     assert isinstance(cmds[0], MoveCommand)
     assert isinstance(cmds[1], InfectCommand)
     assert isinstance(cmds[2], SetShapeCommand)
+
+def test_darwin_lexer_parses_spanish_commands(tmp_path):
+    p = tmp_path / "darwin_es.txt"
+    p.write_text(
+        "avanzar 10\n"
+        "derecha 90\n"
+        "infectar\n",
+        encoding="utf-8",
+    )
+
+    lexer = Lexer(language_code="es")
+    out = lexer.read_source(str(p))
+
+    assert out[1] == (Token.MOVE, 10)
+    assert out[2] == (Token.RIGHT, 90)
+    assert out[3] == (Token.INFECT, 0.0)
+
+
+def test_darwin_lexer_parses_chinese_commands(tmp_path):
+    p = tmp_path / "darwin_zh.txt"
+    p.write_text(
+        "qianjin 3\n"
+        "zuozhuan 90\n"
+        "qu 1\n",
+        encoding="utf-8",
+    )
+
+    lexer = Lexer(language_code="zh")
+    out = lexer.read_source(str(p))
+
+    assert out[1] == (Token.MOVE, 3)
+    assert out[2] == (Token.LEFT, 90)
+    assert out[3] == (Token.GO, 1)
