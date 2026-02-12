@@ -2,7 +2,6 @@
   "app": "karel",
   "language": "en",
   "program_files": ["data/instruction_examples/karel/square.txt"],
-  "images": ["data/assets/karel/default_robot.gif"],
   "home": [1, 1],
   "world": { "width": 10, "height": 10 },
   "plugin": {

@@ -84,4 +84,3 @@ def load_config(path: str) -> AppConfig:
         home=home,
         plugin=plugin,
     )
-    

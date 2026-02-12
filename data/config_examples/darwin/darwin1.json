@@ -5,7 +5,6 @@
     "data/instruction_examples/darwin/marcher.txt",
     "data/instruction_examples/darwin/turner.txt"
   ],
-  "images": ["data/assets/darwin/default_creature.gif"],
   "home": [0, 0],
   "world": { "width": 800, "height": 800 },
   "plugin": {
@@ -15,6 +14,7 @@
       "species": ["marcher", "turner"],
       "species_path": "data/instruction_examples/darwin/",
       "assets": {
+        "default_image": "data/assets/darwin/default_creature.gif",
         "species_images": {
           "marcher": "data/assets/darwin/marcher.gif",
           "turner": "data/assets/darwin/turner.gif"
