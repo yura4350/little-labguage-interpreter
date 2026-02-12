@@ -1,0 +1,5 @@
+# Move turtles 1 and 2, then draw
+mandar 1 2
+ava 60
+izq 90
+ava 60

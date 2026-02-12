@@ -1,0 +1,4 @@
+# Chinese-transliterated logo commands
+qj 80 yz 120
+qj 80 yz 120
+qj 80 yz 120

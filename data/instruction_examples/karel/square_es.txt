@@ -1,0 +1,4 @@
+iterar 4 veces
+  avanzar
+  gire_a_la_izquierda
+end

@@ -1,0 +1,5 @@
+si frente_despejado entonces
+  avanzar
+otro
+  gire_a_la_izquierda
+end
