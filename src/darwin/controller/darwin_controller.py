@@ -4,8 +4,8 @@ from src.darwin.controller.command_factory import CommandFactory
 
 
 class DarwinController(PipelineController):
-    def __init__(self, world, view):
-        super().__init__(world, view, Lexer(), CommandFactory())
+    def __init__(self, world, view, language_code: str = "en"):
+        super().__init__(world, view, Lexer(language_code), CommandFactory())
 
     def execute(self, commands, world, view):
         steps = 1000
