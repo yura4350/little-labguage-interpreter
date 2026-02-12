@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from core.model.entity_base import EntityBase
+from src.core.model.entity_base import EntityBase
 from .cartesian import Cartesian
 from .math_help import *
 

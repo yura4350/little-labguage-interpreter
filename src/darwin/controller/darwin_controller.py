@@ -1,6 +1,6 @@
-from core.controller.pipeline_controller import PipelineController
-from darwin.controller.lexer import Lexer
-from darwin.controller.command_factory import CommandFactory
+from src.core.controller.pipeline_controller import PipelineController
+from src.darwin.controller.lexer import Lexer
+from src.darwin.controller.command_factory import CommandFactory
 
 
 class DarwinController(PipelineController):

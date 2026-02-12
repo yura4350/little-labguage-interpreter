@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from core.config.schema import AppConfig
+from src.core.config.schema import AppConfig
 
 
 class BaseController(ABC):

@@ -1,4 +1,4 @@
-from core.view.view_base import ViewBase
+from src.core.view.view_base import ViewBase
 from .screen_view import LogoScreenView
 
 class LogoView(ViewBase):

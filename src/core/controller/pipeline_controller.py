@@ -1,4 +1,4 @@
-from core.controller.base_controller import BaseController
+from .base_controller import BaseController
 
 
 class PipelineController(BaseController):
