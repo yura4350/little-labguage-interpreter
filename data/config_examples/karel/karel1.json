@@ -9,7 +9,7 @@
     "settings": {
       "block_size": 40,
       "assets": {
-        "default_robot_image": "data/assets/karel/default_robot.gif",
+        "default_robot_image": "data/assets/karel/default_robot.png",
         "robot_images": {
           "1": "data/assets/karel/robot1.gif"
         }
