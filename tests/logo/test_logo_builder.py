@@ -15,10 +15,10 @@ class DummyView:
 
 
 class DummyController:
-    def __init__(self, world, view):
+    def __init__(self, world, view, language_code="en"):
         self.world = world
         self.view = view
-
+        self.language_code = language_code
 
 def test_build_logo_app_wires_default_shape(monkeypatch):
     monkeypatch.setattr("src.logo.builder.collect_logo_assets", lambda cfg: {"default_image": "/abs/logo.gif"})

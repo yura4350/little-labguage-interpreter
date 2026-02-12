@@ -16,7 +16,8 @@ def test_lexer_read_source_parses_valid_commands(tmp_path):
         "infect\n"
     )
 
-    out = Lexer.read_source(str(p))
+    lexer = Lexer(language_code="en")
+    out = lexer.read_source(str(p))
     assert out[1] == (Token.MOVE, 10)
     assert out[2] == (Token.LEFT, 90)
     assert out[3] == (Token.INFECT, 0)
@@ -26,8 +27,9 @@ def test_lexer_unrecognized_command_raises_token_error(tmp_path):
     p = tmp_path / "prog.txt"
     p.write_text("notacommand 1\n")
 
+    lexer = Lexer(language_code="en")
     with pytest.raises(TokenError):
-        Lexer.read_source(str(p))
+        lexer.read_source(str(p))
 
 
 def test_command_factory_builds_expected_command_classes():

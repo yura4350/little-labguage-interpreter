@@ -14,7 +14,8 @@ def test_logo_lexer_parses_core_tokens_and_tell(tmp_path):
         "unknown 9\n"
     )
 
-    out = Lexer.read_source(str(p))
+    lexer = Lexer(language_code="en")
+    out = lexer.read_source(path=str(p))
 
     assert out[0] == (Token.FORWARD, [50.0])
     assert out[1] == (Token.RIGHT, [90.0])
