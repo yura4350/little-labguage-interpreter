@@ -6,13 +6,15 @@ class TurtleView:
     Class for a single Turtle object
     """
 
-    def __init__(self, turtle_id):
+    def __init__(self, turtle_id, default_shape=None):
         self.turtle_id = turtle_id
-
         self.t = Turtle()
-        self.t.hideturtle()  # Default to hidden turtle
+        self.t.hideturtle()
         self.t.speed(0)
-        self.t.pendown()  # Default to penup
+        self.t.pendown()
+
+        if default_shape:
+            self.t.shape(default_shape)
 
     def update(self, state):
         """
