@@ -2,12 +2,6 @@ from core.controller.base_controller import BaseController
 
 
 class PipelineController(BaseController):
-    """
-    Minimal shared logic only:
-    - wiring world/view/lexer/factory
-    - lex/parse/build_commands
-    - shared step loop
-    """
 
     def __init__(self, world, view, lexer, factory):
         self.world = world
