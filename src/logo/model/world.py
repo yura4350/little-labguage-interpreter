@@ -1,5 +1,5 @@
 from turtle import width
-from core.model.world_base import WorldBase
+from src.core.model.world_base import WorldBase
 from .turtle import Turtle
 
 

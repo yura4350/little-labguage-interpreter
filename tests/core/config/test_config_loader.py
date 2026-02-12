@@ -3,7 +3,7 @@ from src.core.config.loader import load_config
 
 
 def test_load_logo_config():
-    cfg = load_config("data/logo_config_examples/logo1.json")
+    cfg = load_config("data/config_examples/logo/logo1.json")
     assert cfg.app == "logo"
     assert cfg.language == "en"
     assert cfg.world.width == 800
@@ -11,11 +11,14 @@ def test_load_logo_config():
 
 
 def test_load_darwin_config():
-    cfg = load_config("data/darwin_config_examples/darwin1.json")
+    cfg = load_config("data/config_examples/darwin/darwin1.json")
     assert cfg.app == "darwin"
     assert cfg.language == "en"
     assert cfg.world.width == 800
     assert cfg.world.height == 800
+    # important because species now commonly live in plugin.settings
+    assert cfg.species == ["marcher", "turner"]
+    assert cfg.species_path == "data/instruction_examples/darwin/"
 
 
 def test_missing_required_key(tmp_path):

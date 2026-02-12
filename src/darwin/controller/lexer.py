@@ -1,5 +1,5 @@
 from .tokens import Token
-from core.exceptions.token_exception import TokenError
+from src.core.exceptions.token_exception import TokenError
 
 class Lexer():
     """Reads in and processes Darwin source files"""

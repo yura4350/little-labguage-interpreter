@@ -1,5 +1,5 @@
 from math import sin, cos, radians
-from core.model.entity_base import EntityBase
+from src.core.model.entity_base import EntityBase
 
 class Turtle(EntityBase):
     """

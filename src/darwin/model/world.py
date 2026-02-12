@@ -1,4 +1,4 @@
-from core.model.world_base import WorldBase
+from src.core.model.world_base import WorldBase
 from random import shuffle
 
 class DarwinWorld(WorldBase):

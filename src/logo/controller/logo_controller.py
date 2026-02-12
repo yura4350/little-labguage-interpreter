@@ -1,6 +1,6 @@
-from core.controller.pipeline_controller import PipelineController
-from logo.controller.lexer import Lexer
-from logo.controller.command_factory import CommandFactory
+from src.core.controller.pipeline_controller import PipelineController
+from src.logo.controller.lexer import Lexer
+from src.logo.controller.command_factory import CommandFactory
 
 class LogoController(PipelineController):
     def __init__(self, world, view):

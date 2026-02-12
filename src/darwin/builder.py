@@ -1,10 +1,10 @@
-from core.config.schema import AppConfig
-from core.config.assets import collect_darwin_assets
-from darwin.model.world import DarwinWorld
-from darwin.view.screen_view import DarwinScreenView
-from darwin.view.darwin_view import DarwinView
-from darwin.controller.darwin_controller import DarwinController
-from darwin.model.creature import Creature, Cartesian
+from src.core.config.schema import AppConfig
+from src.core.config.assets import collect_darwin_assets
+from src.darwin.model.world import DarwinWorld
+from src.darwin.view.screen_view import DarwinScreenView
+from src.darwin.view.darwin_view import DarwinView
+from src.darwin.controller.darwin_controller import DarwinController
+from src.darwin.model.creature import Creature, Cartesian
 
 
 def build_darwin_app(config: AppConfig):
