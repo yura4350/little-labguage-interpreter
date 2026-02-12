@@ -1,6 +1,8 @@
+from random import shuffle
+
 from core.model.world_base import WorldBase
 from controller.command import Command
-from random import shuffle
+from tile import Tile
 from core.exceptions.command_not_found_exception import CommandNotFoundError
 
 class KarelWorld(WorldBase):
@@ -14,6 +16,14 @@ class KarelWorld(WorldBase):
 
     def set_robot(self, robot):
         self.robot = robot
+
+    def set_tiles(self, columns, rows):
+        for i in range(columns):
+            column = []
+            for j in range(rows):
+                column.append(Tile())
+            self.tiles.append(column)
+
 
     def add_command(self, name: str, body: list[Command]):
         self.commands[name] = body
