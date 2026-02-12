@@ -22,7 +22,7 @@ Hours Spent:
 - Gemini - for a lot of the documentation
 
 ### Resource Attributions
-- [Turtle Images](https://trinket.io/python/fcd2c5fff7)
+- [Turtle Images from Trinket public image library](https://trinket.io/python/fcd2c5fff7)
 
 ### Running the Program
 
