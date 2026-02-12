@@ -74,9 +74,12 @@ class HomeCommand(Command):
         super().__init__()
 
     def execute(self, turtle, world=None):
-        turtle.x = 0
-        turtle.y = 0
-        turtle.heading = 0
+        if world is not None and hasattr(world, "send_turtle_home"):
+            world.send_turtle_home(turtle)
+        else:
+            turtle.x = 0
+            turtle.y = 0
+            turtle.heading = 0
 
 
 class StampCommand(Command):

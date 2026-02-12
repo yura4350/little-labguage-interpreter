@@ -73,3 +73,27 @@ def test_logo_turtle_move_rotate_pen_visibility():
 
     t.set_visible(False)
     assert t.visible is False
+
+def test_world_initial_turtle_starts_at_configured_home():
+    world = LogoWorld(home=(120, -80))
+    t = world.get_active_turtles()[0]
+    assert t.get_position() == (120, -80)
+
+def test_new_turtle_created_via_set_active_turtles_uses_home():
+    world = LogoWorld(home=(30, 40))
+    world.set_active_turtles([1, 2])
+    t2 = world.turtles[2]
+    assert t2.get_position() == (30, 40)
+
+from src.logo.controller.logo_commands import HomeCommand
+
+def test_home_command_uses_world_home():
+    world = LogoWorld(home=(50, -25))
+    t = world.get_active_turtles()[0]
+    t.move(100)
+    t.rotate(45)
+
+    HomeCommand().execute(t, world)
+
+    assert t.get_position() == (50, -25)
+    assert t.get_heading() == world.home_heading

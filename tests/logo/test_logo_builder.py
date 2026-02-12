@@ -44,3 +44,18 @@ def test_build_logo_app_wires_default_shape(monkeypatch):
     assert screen.default_shape == "/abs/logo.gif"
     assert controller.world is world
     assert controller.view is view
+
+cfg = AppConfig(
+    app="logo",
+    language="en",
+    world=WorldConfig(width=640, height=480),
+    program_files=[],
+    species=[],
+    species_path="",
+    home=(111, -77),
+    plugin=PluginConfig(name="logo", settings={}),
+)
+
+world, screen, view, controller = build_logo_app(cfg)
+t = world.get_active_turtles()[0]
+assert t.get_position() == (111, -77)

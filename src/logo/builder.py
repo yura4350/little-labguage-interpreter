@@ -7,7 +7,7 @@ from src.logo.controller.logo_controller import LogoController
 
 
 def build_logo_app(config: AppConfig):
-    world = LogoWorld(config.world.width, config.world.height)
+    world = LogoWorld(config.world.width, config.world.height, home=config.home)
 
     logo_assets = collect_logo_assets(config)
     screen = LogoScreenView(

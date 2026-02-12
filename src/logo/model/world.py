@@ -9,7 +9,7 @@ class LogoWorld(WorldBase):
     Supports per-turtle programs (Darwin-like execution).
     """
 
-    def __init__(self, width=800, height=600):
+    def __init__(self, width=800, height=600, home = (0, 0)):
         self.turtles = {}
         self.active_turtle_ids = []
         self.programs = {}   # turtle_id -> list[Command]
@@ -22,13 +22,27 @@ class LogoWorld(WorldBase):
         self.width = width
         self.height = height
 
+        # set home position
+        self.home_x, self.home_y = home
+        self.home_heading = 90
+
         # Create 1 default turtle
         self.create_turtle(1)
         self.set_active_turtles([1])
 
     def create_turtle(self, turtle_id):
         if turtle_id not in self.turtles:
-            self.turtles[turtle_id] = Turtle(id=turtle_id, x=0, y=0, heading=90)
+            self.turtles[turtle_id] = Turtle(
+                id=turtle_id,
+                x=self.home_x,
+                y=self.home_y,
+                heading=self.home_heading,
+            )
+        
+    def send_turtle_home(self, turtle):
+        turtle.x = self.home_x
+        turtle.y = self.home_y
+        turtle.heading = self.home_heading
 
     def add_entity(self, entity: Turtle):
         self.turtles[entity.id] = entity
