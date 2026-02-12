@@ -1,19 +1,29 @@
 {
   "app": "darwin",
   "language": "en",
-  "species": [
-    "turner",
-    "marcher"
+  "program_files": [
+    "data/instruction_examples/darwin/marcher.txt",
+    "data/instruction_examples/darwin/turner.txt"
   ],
+  "images": ["data/assets/darwin/default_creature.gif"],
+  "home": [0, 0],
   "world": { "width": 800, "height": 800 },
   "plugin": {
     "name": "darwin",
     "settings": {
+      "sense_radius": 30,
+      "species": ["marcher", "turner"],
+      "species_path": "data/instruction_examples/darwin/",
+      "assets": {
+        "species_images": {
+          "marcher": "data/assets/darwin/marcher.gif",
+          "turner": "data/assets/darwin/turner.gif"
+        }
+      },
       "creatures": [
-        { "species": "marcher", "pos": [100, 100], "heading": 0, "color": "red" },
-        { "species": "marcher", "pos": [-100, 100], "heading": 90, "color": "red" },
-        { "species": "marcher", "pos": [-100, -100], "heading": 180, "color": "red" },
-        { "species": "turner", "pos": [100, -100], "heading": 270, "color": "blue" }
+        { "species": "marcher", "cursor": 1, "pos": [100, 100], "heading": 0, "color": "red" },
+        { "species": "marcher", "cursor": 1, "pos": [-100, 100], "heading": 90, "color": "red" },
+        { "species": "turner", "cursor": 1, "pos": [100, -100], "heading": 270, "color": "blue" }
       ]
     }
   }

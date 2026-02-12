@@ -1,23 +1,31 @@
 {
-    "app": "karel",
-    "language": "en",
-    "program_files": ["data/instruction_examples/karel/square.txt"],
-    "world": { "width": 10, "height": 10 },
-    "plugin": {
-      "name": "karel",
-      "settings": {
-        "block_size": 40,
-        "robots": [
-          { "id": 1, "start": [1, 1], "direction": "EAST", "bag": 0 }
-        ],
-        "beepers": [
-          { "pos": [2, 1], "count": 1 },
-          { "pos": [3, 1], "count": 2 }
-        ],
-        "walls": [
-          { "between": [[1, 1], [1, 2]] },
-          { "between": [[3, 1], [4, 1]] }
-        ]
-      }
+  "app": "karel",
+  "language": "en",
+  "program_files": ["data/instruction_examples/karel/square.txt"],
+  "images": ["data/assets/karel/default_robot.gif"],
+  "home": [1, 1],
+  "world": { "width": 10, "height": 10 },
+  "plugin": {
+    "name": "karel",
+    "settings": {
+      "block_size": 40,
+      "assets": {
+        "default_robot_image": "data/assets/karel/default_robot.gif",
+        "robot_images": {
+          "1": "data/assets/karel/robot1.gif"
+        }
+      },
+      "robots": [
+        { "id": 1, "start": [1, 1], "direction": "EAST", "bag": 0 }
+      ],
+      "beepers": [
+        { "pos": [2, 1], "count": 1 },
+        { "pos": [3, 1], "count": 2 }
+      ],
+      "walls": [
+        { "between": [[1, 1], [1, 2]] },
+        { "between": [[3, 1], [4, 1]] }
+      ]
     }
   }
+}
