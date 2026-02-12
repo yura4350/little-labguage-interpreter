@@ -1,0 +1,30 @@
+{
+    "app": "darwin",
+    "language": "es",
+    "program_files": [
+      "data/instruction_examples/darwin/hunter_es.txt",
+      "data/instruction_examples/darwin/wall_turner_es.txt"
+    ],
+    "home": [0, 0],
+    "world": { "width": 800, "height": 800 },
+    "plugin": {
+      "name": "darwin",
+      "settings": {
+        "sense_radius": 30,
+        "species": ["hunter_es", "wall_turner_es"],
+        "species_path": "data/instruction_examples/darwin/",
+        "assets": {
+          "default_image": "data/assets/darwin/turtle.gif",
+          "species_images": {
+            "hunter_es": "data/assets/darwin/car.gif",
+            "wall_turner_es": "data/assets/darwin/cow.gif"
+          }
+        },
+        "creatures": [
+          { "species": "hunter_es", "cursor": 1, "pos": [100, 100], "heading": 0, "color": "red" },
+          { "species": "wall_turner_es", "cursor": 1, "pos": [-100, 100], "heading": 90, "color": "red" },
+          { "species": "wall_turner_es", "cursor": 1, "pos": [100, -100], "heading": 270, "color": "blue" }
+        ]
+      }
+    }
+  }
