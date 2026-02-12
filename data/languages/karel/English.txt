@@ -1,0 +1,23 @@
+#
+# Karel Commands
+#
+Move=move
+Left=turn_left
+PickBeeper=pick_beeper
+PutBeeper=put_beeper
+Blocked=front_blocked
+Cleared=front_clear
+OnBeeper=on_beeper
+OffBeeper=not_on_beeper
+HaveBeepers=have_beepers
+NoBeepers=have_no_beepers
+End=end 
+If=if
+Then=then
+Else=else
+Iterate=iterate
+Times=times
+While=while
+Do=do
+Define=define
+As=as

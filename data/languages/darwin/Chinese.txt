@@ -1,0 +1,14 @@
+#
+# Darwin Commands
+#
+Move=qianjin
+Left=zuozhuan
+Right=youzhuan
+Infect=gǎnrǎn
+IfEmpty=ruguokōng
+IfWall=ruguoqiang
+IfSame=ruguoxiāngtóng
+IfEnemy=ruguobùtóng
+IfRandom=ruguosuiji
+Go=qu
+SetShape=shexingzhuang
