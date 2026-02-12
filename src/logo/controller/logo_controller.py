@@ -13,6 +13,11 @@ class LogoController(PipelineController):
         for tid in world.active_turtle_ids:
             world.set_program(tid, commands)
 
+        # Initial sync so first movement draws from configured home
+        if view:
+            view.draw(world)
+            view.update()
+
         self.run_steps(world, view, steps=len(commands))
 
     def run(self, config):
