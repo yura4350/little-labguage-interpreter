@@ -17,5 +17,5 @@ def build_logo_app(config: AppConfig):
     )
 
     view = LogoView(screen)
-    controller = LogoController(world, view)
+    controller = LogoController(world, view, config.language)
     return world, screen, view, controller
