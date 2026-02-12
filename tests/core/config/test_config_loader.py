@@ -42,3 +42,19 @@ def test_bad_program_file(tmp_path):
     )
     with pytest.raises(FileNotFoundError):
         load_config(str(path))
+
+def test_home_defaults_to_origin_when_missing(tmp_path):
+    path = tmp_path / "cfg.json"
+    path.write_text(
+        '{"app":"logo","language":"en","program_files":[],"world":{"width":800,"height":600}}'
+    )
+    cfg = load_config(str(path))
+    assert cfg.home == (0, 0)
+
+def test_invalid_home_raises(tmp_path):
+    path = tmp_path / "bad_home.json"
+    path.write_text(
+        '{"app":"logo","language":"en","program_files":[],"home":[1],"world":{"width":800,"height":600}}'
+    )
+    with pytest.raises(ValueError):
+        load_config(str(path))

@@ -14,7 +14,15 @@ class DummyWorld:
 
 
 class DummyView:
-    pass
+    def __init__(self):
+        self.draw_calls = 0
+        self.update_calls = 0
+
+    def draw(self, world):
+        self.draw_calls += 1
+
+    def update(self):
+        self.update_calls += 1
 
 
 def test_logo_controller_execute_sets_program_for_all_active_turtles(monkeypatch):
