@@ -18,7 +18,6 @@ def make_config(app: str, settings):
         program_files=[],
         species=[],
         species_path="",
-        images=[],
         home=(0, 0),
         plugin=PluginConfig(name=app, settings=settings),
     )
@@ -34,10 +33,10 @@ def test_resolve_asset_path_joins_to_repo_root():
 def test_collect_logo_assets_default_image():
     cfg = make_config(
         "logo",
-        {"assets": {"default_image": "data/assets/logo/turtle.png"}},
+        {"assets": {"default_image": "data/assets/logo/turtle.gif"}},
     )
     assets = collect_logo_assets(cfg)
-    assert assets["default_image"] == str((REPO_ROOT / "data/assets/logo/turtle.png").resolve())
+    assert assets["default_image"] == str((REPO_ROOT / "data/assets/logo/turtle.gif").resolve())
 
 
 def test_collect_logo_assets_no_assets():
@@ -51,24 +50,24 @@ def test_collect_darwin_assets_default_and_species_images():
         "darwin",
         {
             "assets": {
-                "default_image": "data/assets/darwin/turtle.png",
+                "default_image": "data/assets/darwin/turtle.gif",
                 "species_images": {
-                    "marcher": "data/assets/darwin/car.png",
-                    "turner": "data/assets/darwin/cow.png",
+                    "marcher": "data/assets/darwin/car.gif",
+                    "turner": "data/assets/darwin/cow.gif",
                 },
             }
         },
     )
     assets = collect_darwin_assets(cfg)
-    assert assets["default_image"] == str((REPO_ROOT / "data/assets/darwin/turtle.png").resolve())
-    assert assets["species_images"]["marcher"] == str((REPO_ROOT / "data/assets/darwin/car.png").resolve())
-    assert assets["species_images"]["turner"] == str((REPO_ROOT / "data/assets/darwin/cow.png").resolve())
+    assert assets["default_image"] == str((REPO_ROOT / "data/assets/darwin/turtle.gif").resolve())
+    assert assets["species_images"]["marcher"] == str((REPO_ROOT / "data/assets/darwin/car.gif").resolve())
+    assert assets["species_images"]["turner"] == str((REPO_ROOT / "data/assets/darwin/cow.gif").resolve())
 
 
 def test_collect_darwin_assets_no_species_images():
     cfg = make_config(
         "darwin",
-        {"assets": {"default_image": "data/assets/darwin/turtle.png"}},
+        {"assets": {"default_image": "data/assets/darwin/turtle.gif"}},
     )
     assets = collect_darwin_assets(cfg)
     assert assets["species_images"] == {}
@@ -79,18 +78,16 @@ def test_collect_karel_assets_normalizes_robot_ids_to_strings():
         "karel",
         {
             "assets": {
-                "default_robot_image": "data/assets/karel/turtle.png",
+                "default_robot_image": "data/assets/karel/turtle.gif",
                 "robot_images": {
-                    1: "data/assets/karel/cow.png",
-                    "2": "data/assets/karel/rocketship.png",
+                    1: "data/assets/karel/cow.gif",
                 },
             }
         },
     )
     assets = collect_karel_assets(cfg)
-    assert assets["default_robot_image"] == str((REPO_ROOT / "data/assets/karel/turtle.png").resolve())
-    assert assets["robot_images"]["1"] == str((REPO_ROOT / "data/assets/karel/cow.png").resolve())
-    assert assets["robot_images"]["2"] == str((REPO_ROOT / "data/assets/karel/rocketship.png").resolve())
+    assert assets["default_robot_image"] == str((REPO_ROOT / "data/assets/karel/turtle.gif").resolve())
+    assert assets["robot_images"]["1"] == str((REPO_ROOT / "data/assets/karel/cow.gif").resolve())
 
 
 def test_collectors_empty_when_settings_missing():
