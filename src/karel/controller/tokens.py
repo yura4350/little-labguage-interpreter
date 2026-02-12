@@ -9,8 +9,6 @@ class CommandToken(Token):
     TURN_LEFT = auto()
     PICK_BEEPER = auto()
     PUT_BEEPER = auto()
-    IF = auto()
-    THEN = auto()
 
 class TestToken(Token):
     """Tokens referring to builtin commands to ask Karel"""
@@ -37,7 +35,6 @@ class DefToken(Token):
     DEFINE = auto()
     AS = auto()
 
-class ArgToken(Token):
-    """Tokens distinguishing a comming argument"""
-    NUM = auto()
-    NAME = auto()
+class DevToken(Token):
+    """Tokens used to handle the lexing and parsing of Karel source files"""
+    ERROR = auto()

@@ -1,0 +1,23 @@
+# comment
+move
+turn_left
+pick_beeper
+put_beeper
+front_blocked
+front_clear
+on_beeper
+NOT_ON_BEEPER
+HAVE_BEEPERS
+HAVE_NO_BEEPERS
+IF
+THEN
+ELSE
+end
+ITERATE
+3
+TIMES
+while
+DO
+DEFINE
+myCommand
+AS
