@@ -2,14 +2,15 @@ from random import shuffle
 
 from core.model.world_base import WorldBase
 from controller.command import Command
-from tile import Tile
+from tile import Tile, SetTile
+from robot import Robot
 from core.exceptions.command_not_found_exception import CommandNotFoundError
 
 class KarelWorld(WorldBase):
     def __init__(self, robot=None, width=800, height=800):
         self.commands: dict[str, list[Command]] = {}
-        self.tiles = []
-        self.robot = robot
+        self.tiles: Tile = []
+        self.robot: Robot = robot
         self.width = width
         self.height = height
         self.__color_seed = 200 # 8-bit number
@@ -17,12 +18,28 @@ class KarelWorld(WorldBase):
     def set_robot(self, robot):
         self.robot = robot
 
-    def set_tiles(self, columns, rows):
+    def set_tiles(self, columns, rows, start_pos: tuple[int], beepers: list[tuple[int]], walls: list[SetTile]):
         for i in range(columns):
             column = []
             for j in range(rows):
                 column.append(Tile())
             self.tiles.append(column)
+
+        # setting user defined walls
+        for st in walls:
+            self.tiles[st.x][st.y].set_wall_tuple(st.as_tuple())
+
+        # setting user defined beeper
+        for b in beepers:
+            self.tiles[b[0]][b[1]].set_beeper(True)
+
+        # setting user defined start location for robot
+        self.tiles[start_pos[0]][start_pos[1]].set_robot(True)
+
+    def move_robot(self, new_pos: tuple[int]):
+        cur_pos = self.robot.get_position()
+        self.tiles[cur_pos[0]][cur_pos[1]].set_robot(False)
+        self.tiles[new_pos[0]][new_pos[1]].set_robot(True)
 
 
     def add_command(self, name: str, body: list[Command]):
