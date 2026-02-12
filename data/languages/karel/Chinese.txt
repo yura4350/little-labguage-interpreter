@@ -1,0 +1,23 @@
+#
+# Karel Commands
+#
+Move=qianjin
+Left=zhuǎndòng_zuozhuan
+PickBeeper=ná_qǐ_xúnhūjī
+PutBeeper=fàngxià_xúnhūjī
+Blocked=zǔzhǐ
+Cleared=qīngchú
+OnBeeper=zài_xúnhūjī
+OffBeeper=líkāi_xúnhūjī
+HaveBeepers=yǒu_xúnhūjī
+NoBeepers=kōng_de_xúnhūjī
+End=jiewei
+If=ruguo
+Then=ránhòu
+Else=qita
+Iterate=diédài
+Times=zuocishu
+While=jǐnguǎn
+Do=zuò
+Define=zuo
+As=zuòwéi

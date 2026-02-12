@@ -1,0 +1,7 @@
+# If enemy ahead, infect; otherwise roam
+sidiferente 5
+avanzar 1
+ifaleatorio 4
+ira 1
+infectar
+ira 1

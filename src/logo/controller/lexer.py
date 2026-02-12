@@ -1,38 +1,48 @@
 from .tokens import Token
+from src.core.internationalization.command_language import build_lexeme_to_token
 
 class Lexer():
     """Reads in and processes Logo source files"""
-    def __init__(self):
-        pass
 
-    @staticmethod
-    def match(lexeme: str) -> Token:
-        """Generates a Logo token from the corresponding character sequence"""
-        lexeme = lexeme.lower()
-        if lexeme == "fd":
-            return Token.FORWARD
-        if lexeme == "bk":
-            return Token.BACKWARD
-        if lexeme == "lt":
-            return Token.LEFT
-        if lexeme == "rt":
-            return Token.RIGHT
-        if lexeme == "pendown":
-            return Token.PEN_DOWN
-        if lexeme == "penup":
-            return Token.PEN_UP
-        if lexeme == "showt":
-            return Token.SHOW_TURTLE
-        if lexeme == "hidet":
-            return Token.HIDE_TURTLE
-        if lexeme == "home":
-            return Token.HOME
-        if lexeme == "stamp":
-            return Token.STAMP
-        if lexeme == "tell":
-            return Token.TELL
-        else:
-            return Token.ERROR
+    def __init__(self, language_code: str = "en"):
+        canonical_to_token = {
+            "forward": Token.FORWARD,
+            "backward": Token.BACKWARD,
+            "left": Token.LEFT,
+            "right": Token.RIGHT,
+            "pendown": Token.PEN_DOWN,
+            "penup": Token.PEN_UP,
+            "showturtle": Token.SHOW_TURTLE,
+            "hideturtle": Token.HIDE_TURTLE,
+            "home": Token.HOME,
+            "stamp": Token.STAMP,
+            "tell": Token.TELL,
+        }
+
+        # Fallbacks
+        legacy_fallbacks = {
+            "fd": Token.FORWARD,
+            "bk": Token.BACKWARD,
+            "lt": Token.LEFT,
+            "rt": Token.RIGHT,
+            "pendown": Token.PEN_DOWN,
+            "penup": Token.PEN_UP,
+            "showt": Token.SHOW_TURTLE,
+            "hidet": Token.HIDE_TURTLE,
+            "home": Token.HOME,
+            "stamp": Token.STAMP,
+            "tell": Token.TELL,
+        }
+
+        self.lexeme_to_token = build_lexeme_to_token(
+            app="logo",
+            language_code=language_code,
+            canonical_to_token=canonical_to_token,
+            fallback_lexemes=legacy_fallbacks,
+        )
+
+    def match(self, lexeme: str) -> Token:
+        return self.lexeme_to_token.get(lexeme.lower(), Token.ERROR)
     
     @staticmethod
     def is_comment(line: str) -> bool:
@@ -42,17 +52,17 @@ class Lexer():
         return line.lstrip().startswith("#")
     
     @staticmethod
-    def string_to_num(string: str) -> int | float:
-        """Converts a string to an equivalent number. Must be given an integer or decimal"""
-        if "." in string:
+    def _try_float(string: str):
+        try:
             return float(string)
-        return int(string)
+        except ValueError:
+            return None
 
-    @staticmethod
-    def read_source(path: str) -> list[tuple[Token, list[float]]]:
+    def read_source(self, path: str) -> list[tuple[Token, list[float]]]:
         """Reads a Logo source file and returns a list of (Token, args)."""
         commands: list[tuple[Token, list[float]]] = []
-        with open(path, "r") as infile:
+
+        with open(path, "r", encoding="utf-8") as infile:
             for line in infile:
                 code_only = line.split("#")[0].strip()
                 if not code_only:
@@ -61,17 +71,19 @@ class Lexer():
                 lexemes = code_only.split()
                 i = 0
                 while i < len(lexemes):
-                    word = lexemes[i].lower()
+                    token = self.match(lexemes[i])
                     i += 1
 
-                    token = Lexer.match(word)
                     if token == Token.ERROR:
                         continue
 
                     # number of args per token
                     if token == Token.TELL:
                         args = []
-                        while i < len(lexemes) and lexemes[i].isdigit():
+                        while i < len(lexemes):
+                            n = self._try_float(lexemes[i])
+                            if n is None:
+                                break
                             args.append(float(lexemes[i]))
                             i += 1
                         commands.append((token, args))
@@ -79,17 +91,12 @@ class Lexer():
                                 Token.HIDE_TURTLE, Token.HOME, Token.STAMP):
                         commands.append((token, []))
                     else:
-                        # forward/back/left/right expect 1 numeric arg
-                        if i < len(lexemes):
-                            try:
-                                arg = float(lexemes[i])
-                                i += 1
-                                commands.append((token, [arg]))
-                            except ValueError:
-                                # bad numeric argument, skip command
-                                continue
-                        else:
-                            # missing argument, skip command
+                        if i >= len(lexemes):
                             continue
+                        arg = self._try_float(lexemes[i])
+                        if arg is None:
+                            continue
+                        i += 1
+                        commands.append((token, [arg]))
         return commands
     

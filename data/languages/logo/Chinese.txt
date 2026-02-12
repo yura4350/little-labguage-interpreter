@@ -1,0 +1,14 @@
+#
+# Turtle Commands (Wugui Mingling)
+#
+Forward=qj
+Backward=ht
+Left=zz
+Right=yz
+PenDown=lb
+PenUp=tb
+ShowTurtle=xs
+HideTurtle=ys
+Home=jia
+Stamp=youpiao
+Tell=gaosu

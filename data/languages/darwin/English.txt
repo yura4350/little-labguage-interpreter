@@ -1,0 +1,14 @@
+#
+# Darwin Commands
+#
+Move=move
+Left=left
+Right=right
+Infect=infect
+IfEmpty=ifempty
+IfWall=ifwall
+IfSame=ifsame
+IfEnemy=ifenemy
+IfRandom=ifrandom
+Go=go
+SetShape=setshape

@@ -1,0 +1,6 @@
+# Bounce off walls, otherwise move
+simuro 4
+avanzar 1
+ira 1
+derecha 90
+ira 1

@@ -1,0 +1,14 @@
+#
+# Turtle Commands (Comandos Tortuga)
+#
+Forward=ava
+Backward=vol
+Left=izq
+Right=der
+PenDown=pab
+PenUp=psu
+ShowTurtle=mot
+HideTurtle=ent
+Home=casa
+Stamp=estampa
+Tell=mandar

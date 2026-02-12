@@ -49,5 +49,5 @@ def build_darwin_app(config: AppConfig):
         creatures.append(creature)
 
     world.set_creatures(creatures)
-    controller = DarwinController(world, view)
+    controller = DarwinController(world, view, config.language)
     return world, screen, view, controller

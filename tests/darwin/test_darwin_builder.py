@@ -15,9 +15,10 @@ class DummyView:
 
 
 class DummyController:
-    def __init__(self, world, view):
+    def __init__(self, world, view, language_code="en"):
         self.world = world
         self.view = view
+        self.language_code = language_code
 
 
 def test_build_darwin_app_sets_shapes_and_screen_images(monkeypatch):

@@ -1,0 +1,23 @@
+#
+# Karel Commands
+#
+Move=avanzar
+Left=gire_a_la_izquierda
+PickBeeper=recoger_el_zumbador
+PutBeeper=poner_la_zumbador
+Blocked=frente_bloqueado
+Cleared=frente_despejado
+OnBeeper=en_zumbador
+OffBeeper=no_zumbador
+HaveBeepers=tener_zumbador
+NoBeepers=vacía_zumbador
+End=fin 
+If=si
+Then=entonces
+Else=otro
+Iterate=iterar
+Times=veces
+While=mientras
+Do=hacer
+Define=crear
+As=como

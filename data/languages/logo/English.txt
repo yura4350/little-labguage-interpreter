@@ -1,0 +1,14 @@
+#
+# Turtle Commands
+#
+Forward=fd
+Backward=bk
+Left=lt
+Right=rt
+PenDown=pd
+PenUp=pu
+ShowTurtle=st
+HideTurtle=ht
+Home=home
+Stamp=stamp
+Tell=tell
