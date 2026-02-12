@@ -4,13 +4,9 @@ from typing import Any, Dict, List
 from .schema import AppConfig
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DATA_ROOT = (REPO_ROOT / "data").resolve()
 
 def resolve_asset_path(raw_path: str) -> str:
-    p = Path(raw_path)
-    if raw_path.startswith("data/"):
-        return str((REPO_ROOT / p).resolve())
-    return str((DATA_ROOT / p).resolve())
+    return str((REPO_ROOT / Path(raw_path)).resolve())
 
 def _assets_dict(config: AppConfig) -> Dict[str, Any]:
     settings = config.plugin.settings if isinstance(config.plugin.settings, dict) else {}
