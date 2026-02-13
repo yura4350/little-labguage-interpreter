@@ -1,6 +1,6 @@
-from .tokens import CommandToken, TestToken, FlowToken, DefToken
+from .tokens import CommandToken, KarelTestToken, FlowToken, DefToken, Token
 from .karel_commands import (
-    MoveCommand, LeftCommand, PickBeeperCommand, PutBeeperCommand, IfCommand, ForCommand, WhileCommand, DefineCommand, CallCommand
+    MoveCommand, LeftCommand, PickBeeperCommand, PutBeeperCommand, IfCommand, IterateCommand, WhileCommand, DefineCommand, CallCommand
 )
 from src.core.exceptions.token_exception import TokenError
 
@@ -10,17 +10,16 @@ class CommandFactory:
         self.tokens = None
         self.cursor = 0
         self.len = 0
-        self.world
         self.nameset = set()
         self.token_map = {
             CommandToken.MOVE: self.__MoveCommand,
-            CommandToken.LEFT: self.__LeftCommand,
+            CommandToken.TURN_LEFT: self.__LeftCommand,
             CommandToken.PICK_BEEPER: self.__PickBeeperCommand,
             CommandToken.PUT_BEEPER: self.__PutBeeperCommand,
             FlowToken.IF: self.__IfCommand,
-            FlowToken.FOR: self.__ForCommand,
+            FlowToken.ITERATE: self.__IterateCommand,
             FlowToken.WHILE: self.__WhileCommand,
-            DefToken.DEFINE: self.__CustomCommand
+            DefToken.DEFINE: self.__DefineCommand
         }
 
     def __MoveCommand(self, MOVE):
@@ -43,7 +42,7 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed IF statment on line {IF[1]}. IF blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, TestToken):
+        if not isinstance(next, KarelTestToken):
             raise TokenError(f"Error: Invalid test on line {next_ln}. IF statments must be followed by a Karel test.")
         test = self.__consume()
         # THEN
@@ -51,15 +50,15 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed IF statment on line {IF[1]}. IF blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, FlowToken.THEN):
-            raise TokenError(f"Error: Unreckognized token on line {next_ln}. Usage: IF test THEN instruction(s) ELSE instructions(s) END.")
-        self.consume()
+        if not (next is FlowToken.THEN):
+            raise TokenError(f"Error: Unreckognized token {next} on line {next_ln}. Usage: IF test THEN instruction(s) ELSE instructions(s) END.")
+        self.__consume()
         # trueExps
         if self.__at_end():
             raise TokenError(f"Error: Unclosed IF statment on line {IF[1]}. IF blocks must be terminated with an END statment.")
         trueExps = []
-        while self.__cur()[0] != FlowToken.ELSE or self.__cur()[0] != FlowToken.END:
-            cur = self.consume()
+        while not (self.__cur()[0] is FlowToken.ELSE or self.__cur()[0] is FlowToken.END):
+            cur = self.__consume()
             try:
                 f = self.token_map[cur[0]]
             except KeyError:
@@ -68,14 +67,14 @@ class CommandFactory:
             if self.__at_end():
                 raise TokenError(f"Error: Unclosed IF statment on line {IF[1]}. IF blocks must be terminated with an END statment.")
         # ELSE or END
-        if self.__consume() == FlowToken.END:
+        if not (self.__consume() is FlowToken.END):
             return IfCommand(test, trueExps)
         # falseExps
         if self.__at_end():
             raise TokenError(f"Error: Unclosed IF statment on line {IF[1]}. IF blocks must be terminated with an END statment.")
         falseExps = []
-        while self.__cur()[0] != FlowToken.END:
-            cur = self.consume()
+        while not (self.__cur()[0] is FlowToken.END):
+            cur = self.__consume()
             try:
                 f = self.token_map[cur[0]]
             except KeyError:
@@ -94,7 +93,7 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed WHILE statment on line {WHILE[1]}. WHILE blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, TestToken):
+        if not isinstance(next, KarelTestToken):
             raise TokenError(f"Error: Invalid test on line {next_ln}. WHILE statments must be followed by a Karel test.")
         test = self.__consume()
         # DO
@@ -102,15 +101,15 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed WHILE statment on line {WHILE[1]}. WHILE blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, FlowToken.DO):
+        if not (next is FlowToken.DO):
             raise TokenError(f"Error: Unreckognized token on line {next_ln}. Usage: WHILE test DO instruction(s) END.")
-        self.consume()
+        self.__consume()
         # instructions
         if self.__at_end():
             raise TokenError(f"Error: Unclosed WHILE statment on line {WHILE[1]}. WHILE blocks must be terminated with an END statment.")
         instructions = []
-        while self.__cur()[0] != FlowToken.END:
-            cur = self.consume()
+        while not (self.__cur()[0] is FlowToken.END):
+            cur = self.__consume()
             try:
                 f = self.token_map[cur[0]]
             except KeyError:
@@ -137,15 +136,15 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed ITERATE statment on line {ITERATE[1]}. ITERATE blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, FlowToken.TIMES):
+        if not (next is FlowToken.TIMES):
             raise TokenError(f"Error: Unreckognized token on line {next_ln}. Usage: WHILE test DO instruction(s) END.")
-        self.consume()
+        self.__consume()
         # instructions
         if self.__at_end():
             raise TokenError(f"Error: Unclosed ITERATE statment on line {ITERATE[1]}. ITERATE blocks must be terminated with an END statment.")
         instructions = []
-        while self.__cur()[0] != FlowToken.END:
-            cur = self.consume()
+        while not (self.__cur()[0] is FlowToken.END):
+            cur = self.__consume()
             try:
                 f = self.token_map[cur[0]]
             except KeyError:
@@ -155,7 +154,7 @@ class CommandFactory:
                 raise TokenError(f"Error: Unclosed ITERATE statment on line {ITERATE[1]}. ITERATE blocks must be terminated with an END statment.")
         # END
         self.__consume()
-        return WhileCommand(num, instructions)
+        return IterateCommand(num[0], instructions)
     
     def __DefineCommand(self, DEFINE):
         """Parses a user-defined command"""
@@ -175,15 +174,15 @@ class CommandFactory:
         if not cur:
             raise TokenError(f"Error: Unclosed DEFINE statment on line {DEFINE[1]}. DEFINE blocks must be terminated with an END statment.")
         next, next_ln = cur
-        if not isinstance(next, DefToken.AS):
+        if not (next is DefToken.AS):
             raise TokenError(f"Error: Unreckognized token on line {next_ln}. Usage: DEFINE name AS instruction(s) END.")
-        self.consume()
+        self.__consume()
         # instructions
         if self.__at_end():
             raise TokenError(f"Error: Unclosed DEFINE statment on line {DEFINE[1]}. DEFINE blocks must be terminated with an END statment.")
         instructions = []
-        while self.__cur()[0] != FlowToken.END:
-            cur = self.consume()
+        while not (self.__cur()[0] is FlowToken.END):
+            cur = self.__consume()
             try:
                 f = self.token_map[cur[0]]
             except KeyError:
@@ -198,7 +197,6 @@ class CommandFactory:
     def __CallCommand(self, name):
         return CallCommand(name)
 
-
     def __load_tokens(self, tokens):
         self.tokens = tokens
         self.len = len(tokens)
@@ -208,8 +206,7 @@ class CommandFactory:
 
     def __consume(self):
         out = self.tokens[self.cursor]
-        if self.cursor < self.len-1:
-            self.cursor += 1
+        self.cursor += 1
         return out
     
     def __peek(self):
@@ -238,5 +235,5 @@ class CommandFactory:
     
     def build(self, tokens: list):
         self.__load_tokens(tokens)
-        commands = self.parse(tokens)
+        commands = self.parse()
         return commands

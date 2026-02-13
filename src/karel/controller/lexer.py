@@ -1,5 +1,5 @@
-from .tokens import Token, CommandToken, TestToken, FlowToken, DefToken, DevToken
-from core.exceptions.token_exception import TokenError
+from .tokens import Token, CommandToken, KarelTestToken, FlowToken, DefToken, DevToken
+from src.core.exceptions.token_exception import TokenError
 
 class Lexer():
     """Reads in and processes Darwin source files"""
@@ -19,17 +19,17 @@ class Lexer():
         if lexeme == "put_beeper":
             return CommandToken.PUT_BEEPER
         if lexeme == "front_blocked":
-            return TestToken.FRONT_BLOCKED
+            return KarelTestToken.FRONT_BLOCKED
         if lexeme == "front_clear":
-            return TestToken.FRONT_CLEAR
+            return KarelTestToken.FRONT_CLEAR
         if lexeme == "on_beeper":
-            return TestToken.ON_BEEPER
+            return KarelTestToken.ON_BEEPER
         if lexeme == "not_on_beeper":
-            return TestToken.NOT_ON_BEEPER
+            return KarelTestToken.NOT_ON_BEEPER
         if lexeme == "have_beepers":
-            return TestToken.HAVE_BEEPERS
+            return KarelTestToken.HAVE_BEEPERS
         if lexeme == "have_no_beepers":
-            return TestToken.HAVE_NO_BEEPERS
+            return KarelTestToken.HAVE_NO_BEEPERS
         if lexeme == "if":
             return FlowToken.IF
         if lexeme == "then":
@@ -58,12 +58,11 @@ class Lexer():
         """Converts a string to an equivalent number. Must be given an integer or decimal"""
         try:
             f = float(string)
-            i = int(string)
         except:
             raise ValueError(f"Error: Expected a number on line {linenum} in file: '{filename}'. Got {string} instead.")
         if "." in string:
             return f
-        return i
+        return int(string)
 
     @staticmethod
     def is_comment(line: str) -> bool:
@@ -72,11 +71,13 @@ class Lexer():
             return False
         return line.lstrip().startswith("#")
     
+    @staticmethod
     def _valid_name(name: str, linenum: int, filename: str) -> bool:
         if len(name) == 0:
             raise ValueError(f"Error: Expected a name on line {linenum} in file: '{filename}', but got nothing instead.")
         if not (name[0].isalpha() or name[0] == '_'):
             raise ValueError(f"Error: Command name on line {linenum} in file '{filename}' begins with illegal character: '{name[0]}'. Names must begin with a letter or underscore.")
+        return True
 
     @staticmethod
     def read_source(path: str) -> list:
@@ -90,36 +91,37 @@ class Lexer():
         with open(path, "r") as infile:
             for line in infile:
                 if Lexer.is_comment(line):
+                    linenum += 1
                     continue
                 lexemes = line.split()
                 if len(lexemes) < 1:
+                    linenum += 1
                     continue
                 for lexeme in lexemes:
                     if num:
-                        token = Lexer.string_to_num(lexeme)
+                        token = Lexer.string_to_num(lexeme, linenum, path)
                         if (isinstance(token, float)):
                             raise TokenError(f"Error: Expecting whole number on line {linenum} in file: '{path}'. Got {token} instead.")
                         tokens.append((token, linenum))
                         num = False
-                        inc += 1
                         continue
                     elif name:
-                        if Lexer._valid_name(lexeme):
+                        if Lexer._valid_name(lexeme, linenum, path):
                             tokens.append((lexeme, linenum))
                             nameset.add(lexeme)
                             name = False
-                            inc += 1
+                            linenum += 1
                             continue
                     if lexeme in nameset:
                         token = lexeme
                     else:
                         token = Lexer.match(lexeme)
-                    if token == Token.ERROR:
+                    if token is DevToken.ERROR:
                         raise TokenError(f"Error: Unrecognized token {lexeme} on line {linenum} in file: '{path}'.")
-                    elif token == FlowToken.ITERATE:
+                    elif token is FlowToken.ITERATE:
                         num = True
-                    elif token == DefToken.DEFINE:
+                    elif token is DefToken.DEFINE:
                         name = True
                     tokens.append((token, linenum))
-                inc += 1
+                linenum += 1
         return tokens

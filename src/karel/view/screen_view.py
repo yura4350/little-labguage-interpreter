@@ -2,7 +2,7 @@ from turtle import Screen
 from .robot_view import RobotView
 
 class KarelScreenView:
-    def __init__(self, width=800, height=800):
+    def __init__(self, width=800, height=800, image_paths=None):
         self.screen = Screen()
         self.screen.setup(width, height)
         self.screen.title("Interpreter: Karel")

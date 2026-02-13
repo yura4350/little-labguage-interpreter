@@ -1,29 +1,31 @@
 from random import shuffle
+from time import sleep
 
-from core.model.world_base import WorldBase
-from controller.command import Command
-from tile import Tile, SetTile
-from robot import Robot
-from core.exceptions.command_not_found_exception import CommandNotFoundError
+from src.core.model.world_base import WorldBase
+from src.karel.controller.command import Command
+from src.karel.model.tile import Tile, SetTile
+from src.karel.model.robot import Robot
+from src.core.exceptions.command_not_found_exception import CommandNotFoundError
 
 class KarelWorld(WorldBase):
-    def __init__(self, robot=None, width=800, height=800):
+    def __init__(self, rows=10, columns=10, blocksize: int = 80):
         self.commands: dict[str, list[Command]] = {}
         self.main: list[Command] = None
         self.cursor = 0
         self.tiles: Tile = []
-        self.robot: Robot = robot
-        self.width = width
-        self.height = height
+        self.robot = None
+        self.columns = columns
+        self.rows = rows
         self.__color_seed = 200 # 8-bit number
 
-    def set_robot(self, robot):
-        self.robot = robot
+    def add_entity(self, entity):
+        self.robot = entity
+        return super().add_entity(entity)
 
-    def set_tiles(self, columns, rows, start_pos: tuple[int], beepers: list[tuple[int]], walls: list[SetTile]):
-        for i in range(columns):
+    def set_tiles(self, start_pos: tuple[int], beepers: list[tuple[int]], walls: list[SetTile]):
+        for i in range(self.columns):
             column = []
-            for j in range(rows):
+            for j in range(self.rows):
                 column.append(Tile())
             self.tiles.append(column)
 
@@ -66,8 +68,11 @@ class KarelWorld(WorldBase):
         return self.tiles[x][y]
     
     def step(self):
-        self.main[self.cursor].execute()
+        if (self.cursor >= len(self.main)): return
+        self.main[self.cursor].execute(self.robot)
         self.cursor += 1
+        sleep(2)
+
 
     # Von Neumann PRNG algorithm with 8bit seed
     def __von_neumann(self):

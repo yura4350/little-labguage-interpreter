@@ -1,5 +1,5 @@
 from turtle import Turtle
-from model.robot import Robot
+from ..model.robot import Robot
 
 class RobotView:
     def __init__(self, color="red"):
@@ -10,4 +10,4 @@ class RobotView:
     def update(self, robot: Robot):
         self.t.setheading(robot.heading)
         self.t.goto(robot.x, robot.y)
-        self.t.shape("square")
+        self.t.shape(robot.get_shape())

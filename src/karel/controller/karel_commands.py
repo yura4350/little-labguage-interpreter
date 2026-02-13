@@ -1,6 +1,6 @@
 from .command import Command
-from .tokens import TestToken
-from model.world import KarelWorld
+from .tokens import KarelTestToken
+from src.karel.model.world import KarelWorld
 
 class MoveCommand(Command):
     def __init__(self, value=None):
@@ -15,7 +15,7 @@ class LeftCommand(Command):
         super().__init__()
         self.value = value
     def execute(self, robot, world=None):
-        robot.turn_left()
+        robot.rotate()
         return False
 
 class PickBeeperCommand(Command):
@@ -33,17 +33,17 @@ class PutBeeperCommand(Command):
         return False
     
 class IfCommand(Command):
-    def __init__(self, test: TestToken, trueExps: list[Command], falseExps: list[Command] = None):
+    def __init__(self, test: KarelTestToken, trueExps: list[Command], falseExps: list[Command] = None):
         self.test = test
         self.trueExps = trueExps
         self.falseExps = falseExps
     def execute(self, robot, world=None):
         if robot.get_test(self.test)():
             for command in self.trueExps:
-                command.execute()
+                command.execute(robot)
         else:
             for command in self.falseExps:
-                command.execute()
+                command.execute(robot)
         return False
     
 class IterateCommand(Command):
@@ -55,21 +55,21 @@ class IterateCommand(Command):
     def execute(self, robot, world=None):
         if self.iterator < self.num:
             for instruction in self.instructions:
-                instruction.execute()
+                instruction.execute(robot)
             self.repeat = True
         else:
             self.repeat = False
         return self.repeat
     
 class WhileCommand(Command):
-    def __init__(self, test: TestToken, instructions: list[Command]):
+    def __init__(self, test: KarelTestToken, instructions: list[Command]):
         self.test = test
         self.instructions = instructions
         self.repeat = False
     def execute(self, robot, world=None):
         if robot.get_test(self.test)(world):
             for instruction in self.instructions:
-                instruction.execute()
+                instruction.execute(robot)
             self.repeat = True
         else:
             self.repeat = False
@@ -91,5 +91,5 @@ class CallCommand(Command):
         self.name = name
     def execute(self, robot, world: KarelWorld=None):
         for command in world.get_command(self.name):
-            command.execute()
+            command.execute(robot)
         return False

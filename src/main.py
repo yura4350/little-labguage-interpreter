@@ -10,7 +10,7 @@ if __package__ is None or __package__ == "":
 from src.core.config.loader import load_config
 from src.core.app_factory import build_app
 
-DEFAULT_CONFIG = "data/config_examples/darwin/darwin1_es.json"
+DEFAULT_CONFIG = "data/config_examples/karel/karel1.json"
 
 
 def main() -> None:

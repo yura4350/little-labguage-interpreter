@@ -11,9 +11,10 @@ Start Date: January 21, 2026
 
 Finish Date:
     Phase 1 - January 30th, 2026
+    Phase 3 - February 12th, 2026
 
 Hours Spent:
-    - Ethan - 8
+    - Ethan - 30-35
     - Iurii ~ 20
 
 

@@ -9,7 +9,7 @@ class KarelController(PipelineController):
         super().__init__(world, view, Lexer(), CommandFactory())
 
     def execute(self, commands, world, view):
-        self.run_steps(world, view, steps=None)
+        self.run_steps(world, view, steps=1000)
 
     def add_program(self, name, commands, world):
         world.add_command(name, commands)

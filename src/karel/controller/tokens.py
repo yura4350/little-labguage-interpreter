@@ -10,7 +10,7 @@ class CommandToken(Token):
     PICK_BEEPER = auto()
     PUT_BEEPER = auto()
 
-class TestToken(Token):
+class KarelTestToken(Token):
     """Tokens referring to builtin commands to ask Karel"""
     FRONT_BLOCKED = auto()
     FRONT_CLEAR = auto()
