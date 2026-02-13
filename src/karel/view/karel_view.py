@@ -1,7 +1,7 @@
 from core.view.view_base import ViewBase
 from .screen_view import KarelScreenView
 
-class DarwinView(ViewBase):
+class KarelView(ViewBase):
     def __init__(self, screen_view: KarelScreenView):
         self.screen_view = screen_view
 
