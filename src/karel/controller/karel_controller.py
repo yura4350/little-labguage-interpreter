@@ -1,7 +1,7 @@
-from core.controller.pipeline_controller import PipelineController
-from karel.controller.lexer import Lexer
-from karel.controller.command_factory import CommandFactory
-from core.exceptions.config_exception import ConfigError
+from src.core.controller.pipeline_controller import PipelineController
+from src.karel.controller.lexer import Lexer
+from src.karel.controller.command_factory import CommandFactory
+from src.core.exceptions.config_exception import ConfigError
 
 
 class KarelController(PipelineController):
