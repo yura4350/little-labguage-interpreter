@@ -15,7 +15,7 @@ Finish Date:
 
 Hours Spent:
     - Ethan - 30-35
-    - Iurii ~ 20
+    - Iurii ~ 35
 
 
 ### Tutorial, LLMs, and other Code used
@@ -28,7 +28,7 @@ Hours Spent:
 ### Running the Program
 
 Main class:
-- src/main.py - hardcode the input configuration file
+- src/main.py
 
 
 
@@ -40,12 +40,6 @@ Data files needed:
 Key/Mouse inputs:
 
 Known Bugs:
-- In Logo, improper commands are not properly handled
-- In Darwin:
-    - World boundaries are not properly recognized (creatures will leave the world and come back)
-    - Creatures can move on top of each other
-    - All species are indestinguishable in the vizualizer (not a bug just a confusing feature that will be changed in phase 2)
-
 
 ### Notes/Assumptions
 
