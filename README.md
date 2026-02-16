@@ -1,81 +1,100 @@
-Interpreter
-====
+# Interpreter
 
-This project implements various interpreter applications.
+This project implements multiple interpreter applications.
 
-Name: Iurii Beliaev, Ethan Kothavale
+**Authors:** Iurii Beliaev, Ethan Kothavale
 
-### Timeline
+## Timeline
 
-Start Date: January 21, 2026
+- **Start Date:** January 21, 2026
+- **Finish Date:**
+  - Phase 1 - January 30, 2026
+  - Phase 2 - February 11, 2026
+  - Phase 3 - February 12, 2026
 
-Finish Date:
-    Phase 1 - January 30th, 2026
-    Phase 2 - February 11th, 2026
-    Phase 3 - February 12th, 2026
+## Hours Spent
 
-Hours Spent:
-    - Ethan - 30-35
-    - Iurii ~ 35
+- Ethan: 30-35
+- Iurii: ~35
 
+## Tutorials, LLMs, and Other Code Used
 
-### Tutorial, LLMs, and other Code used
-- [Turtle Tutorial](https://docs.python.org/3/library/turtle.html)
-- Gemini - for a lot of the documentation
+- [Python Turtle Tutorial](https://docs.python.org/3/library/turtle.html)
+- Gemini (used for documentation support)
 
-### Resource Attributions
-- [Turtle Images from Trinket public image library](https://trinket.io/python/fcd2c5fff7)
+## Resource Attributions
 
-### Running the Program
+- [Turtle images from Trinket public image library](https://trinket.io/python/fcd2c5fff7)
 
-Main class:
-- src/main.py - input the configuration file through CLI or hardcode DEFAULT_CONFIG
+## Running the Program
 
-Project structure:
-data - 
-    assets                  - images that to be used by the interpreters
-    config_examples         - example configuration file formats for each language
-    instruction_examples    - example input (source code) files for each language
-    languages               - translations of every command in each language into Chinese and Spanish
-    testing_input           - some illegal sample files for purpose of testing the interpreters
-src - 
-    core                    - functionality such as app building, config building, abstract classes,
-                                etc. that is common between all three interpreters
-    darwin                  - source code for the Darwin interpreter and simulation
-    karel                   - source code for the Karel interpreter and simulation
-    logo                    - source code for the Logo interpreter and simulation
-tests - 
-    core                    - tests for src/core components
-    darwin                  - tests for src/darwin components
-    karel                   - tests for src/karel components
-    logo                    - tests for src/logo componenets
+Main entry point:
 
+- `src/main.py` - takes a configuration file through CLI or can use `DEFAULT_CONFIG`
 
-Data files needed:
-- data/assets
-- data/config_examples (for you to know how to structure the config files)
-- data/instruction_examples - (a guide to the syntax for each language)
+## Project Structure
 
-Key/Mouse inputs:
+```text
+interpreter_team03/
+├── data/
+│   ├── FOLDER_PURPOSE.md
+│   ├── assets/
+│   ├── config_examples/
+│   ├── instruction_examples/
+│   ├── languages/
+│   └── testing_input/
+├── src/
+│   ├── FOLDER_PURPOSE.md
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── main.py
+│   ├── core/
+│   ├── darwin/
+│   ├── karel/
+│   └── logo/
+└── tests/
+    ├── __init__.py
+    ├── core/
+    ├── darwin/
+    ├── karel/
+    └── logo/
+```
 
-Known Bugs:
-- In Logo, improper commands are not properly handled
-- In Darwin:
-    - World boundaries are not properly recognized (creatures will leave the world and come back)
-    - Creatures can move on top of each other
-- In Karel:
-    - Loops execute every command in the loop in one timestep (one timestep per iteration)
-    - Beepers are not vizualized
-    - Walls are not vizualized
-    - There is nothing distinguishing each tile from the background of the screen
+- `data/`: assets, example configs/instructions, translations, and invalid test inputs
+- `src/`: shared core plus interpreter implementations (`darwin`, `karel`, `logo`)
+- `tests/`: test suites for `core`, `darwin`, `karel`, and `logo`
 
+## Data Files Needed
 
-### Notes/Assumptions
+- `data/assets`
+- `data/config_examples` (reference for config file structure)
+- `data/instruction_examples` (syntax examples for each language)
 
-- In Karel:
-    - User-defined functions also execute every command in the function in one timestep. This is a feature, not a bug.
-    - Only one Robot is supported
+## Key/Mouse Inputs
 
+(Add controls here if applicable.)
 
-### Impressions
+## Known Bugs
 
+### Darwin
+
+- World boundaries are not properly recognized (creatures can leave the world and return).
+- Creatures can move on top of each other.
+
+### Karel
+
+- Loops execute every command in the loop in one timestep (one timestep per iteration).
+- Beepers are not visualized.
+- Walls are not visualized.
+- Tiles are not visually distinguishable from the background.
+
+## Notes / Assumptions
+
+### Karel
+
+- User-defined functions also execute every command in the function in one timestep (feature, not a bug).
+- Only one robot is supported.
+
+## Impressions
+
+(Add final reflections here.)
